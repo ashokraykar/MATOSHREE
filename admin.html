@@ -1,9 +1,13 @@
 <!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>MATOSHREE Admin Panel</title>
 <style>
 :root{--ink:#2b1718;--muted:#806b62;--gold:#c99b50;--paper:#fbf5eb;--white:#fffdf9;--line:#eadcc8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Devanagari",sans-serif}header{background:#351b25;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-family:Georgia,serif;font-size:22px}header span{color:#e8c98e;font-size:13px}main{max-width:1180px;margin:28px auto;padding:0 16px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px #3c21100b}.login{max-width:430px;margin:7vh auto}.hidden{display:none!important}h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}p.sub{color:var(--muted);margin:0 0 18px;font-size:14px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#281715;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#f2e6d4;border:1px solid var(--line)}button.danger{background:#f6e1df;color:#8c252b}button.good{background:#dcefe2;color:#1d6840}button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{display:block;color:var(--muted)}.stat b{font-size:27px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{background:#efe3d2}.tabs button.active{background:#351b25;color:#fff}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px;white-space:nowrap}.status{display:inline-block;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;background:#eee}.status.pending{background:#fff0cb;color:#805500}.status.confirmed{background:#dcefe2;color:#1d6840}.status.cancelled{background:#f6e1df;color:#8c252b}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:12px}.notice{padding:12px;border-radius:10px;background:#f5ead8;color:#59412d;margin:12px 0;font-size:14px}.notice.error{background:#f9e6e4;color:#8c252b}.notice.success{background:#e2f2e7;color:#1d6840}@media(max-width:700px){main{margin:16px auto}.stats{grid-template-columns:repeat(2,1fr)}header{padding:15px}.card{padding:15px}table{min-width:760px}}
-</style></head><body>
+body.auth-checking #loginView,body.auth-checking #appView{display:none!important}
+#sessionLoading{display:none;max-width:430px;margin:7vh auto;text-align:center}
+body.auth-checking #sessionLoading{display:block}
+</style></head><body class="auth-checking">
 <header><div><strong>MATOSHREE TOURS & TRAVELS</strong><br><span>ADMIN CONTROL PANEL</span></div><div class="row" style="flex:0 0 auto"><span id="userEmail"></span><button id="logoutBtn" class="secondary hidden">Logout</button></div></header>
 <main>
+<section id="sessionLoading" class="card login"><h2>Admin Session तपासत आहोत...</h2><p class="sub">कृपया थोडा वेळ थांबा. तुमची Login Session तपासली जात आहे.</p></section>
 <section id="loginView" class="card login"><h1>Admin Login</h1><p class="sub">फक्त अधिकृत Admin साठी.</p><div id="loginMsg" class="notice hidden"></div><form id="loginForm"><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><div style="margin-top:18px"><button id="loginBtn" type="submit" style="width:100%">Login</button></div><button id="forgotPasswordBtn" type="button" class="secondary" style="width:100%;margin-top:10px">Forgot Password? / Password विसरलात?</button><div id="resetMsg" class="notice hidden" aria-live="polite"></div></form></section>
 <section id="appView" class="hidden"><div class="row" style="justify-content:space-between"><div><h1>Booking Dashboard</h1><p class="sub">बुकिंग तपासा आणि वाहन उपलब्धता नियंत्रित करा.</p></div><button id="refreshBtn" class="secondary" style="flex:0 0 auto">↻ Refresh</button></div>
 <div class="stats"><div class="stat"><small>एकूण बुकिंग</small><b id="totalCount">0</b></div><div class="stat"><small>Pending</small><b id="pendingCount">0</b></div><div class="stat"><small>Confirmed</small><b id="confirmedCount">0</b></div><div class="stat"><small>Cancelled</small><b id="cancelledCount">0</b></div></div><div id="appMsg" class="notice hidden"></div>
@@ -195,18 +199,36 @@ document.addEventListener('click',async e=>{
   }
 });
 $('blockForm').addEventListener('submit',async e=>{e.preventDefault();const s=new Date($('blockStart').value),n=new Date($('blockEnd').value);if(!(n>s)){msg('appMsg','समाप्तीची वेळ सुरुवातीपेक्षा पुढे असावी.','error');return}const {error}=await db.from('vehicle_blocks').insert({vehicle_id:$('blockVehicle').value,start_at:s.toISOString(),end_at:n.toISOString(),reason:$('blockReason').value.trim()});if(error){msg('appMsg','Vehicle block सेव्ह झाला नाही: '+error.message,'error');return}$('blockForm').reset();msg('appMsg','Vehicle block सेव्ह झाला.','success');await load()});
-db.auth.getSession().then(({data,error})=>{
+db.auth.getSession().then(async({data,error})=>{
+  document.body.classList.remove('auth-checking');
   if(error){
-    msg('loginMsg','Admin Session वाचता आली नाही: '+error.message+' — पुन्हा Login करा.','error');
+    msg('loginMsg','Admin Session तपासता आली नाही: '+error.message,'error');
+    $('loginView').classList.remove('hidden');
     return;
   }
   if(data.session){
-    msg('loginMsg','Saved Admin Session मिळाली आहे. Admin अधिकार तपासत आहोत...','');
-    authorizeAdmin(data.session.user);
+    $('loginView').classList.add('hidden');
+    $('appView').classList.add('hidden');
+    $('sessionLoading').classList.remove('hidden');
+    try{
+      await authorizeAdmin(data.session.user);
+    }catch(err){
+      $('sessionLoading').classList.add('hidden');
+      $('appView').classList.add('hidden');
+      $('loginView').classList.remove('hidden');
+      msg('loginMsg','Admin Dashboard उघडता आले नाही: '+err.message,'error');
+    }
+    $('sessionLoading').classList.add('hidden');
   }else{
-    const stored=window.localStorage.getItem('matoshree-admin-auth');
-    msg('loginMsg','Refresh नंतर Supabase ने Admin Session परत दिली नाही. localStorage entry: '+(stored?'आहे':'नाही')+'. कृपया Login करा; पुन्हा F5 केल्यावरही हीच स्थिती असल्यास हा मेसेज पाठवा.','error');
+    $('sessionLoading').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    msg('loginMsg','कृपया Admin Email आणि Password वापरून Login करा.','');
   }
+}).catch(err=>{
+  document.body.classList.remove('auth-checking');
+  $('sessionLoading').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+  msg('loginMsg','Session तपासताना त्रुटी: '+err.message,'error');
 });
 })();
 </script></body></html>
