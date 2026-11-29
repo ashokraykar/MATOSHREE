@@ -83,14 +83,14 @@ function renderMarketplaceRequests(){
   rows.innerHTML=marketRequests.length?marketRequests.map(r=>{
     const vehicle=marketVehicles.find(v=>v.id===r.vehicle_id);
     const status=String(r.status||'pending').toLowerCase();
-    const actions=status==='pending'?`<button class="good" data-request-action="confirmed" data-id="${r.id}">Confirm</button><button class="danger" data-request-action="cancelled" data-id="${r.id}">Reject</button>`:'—';
+    const actions=status==='pending'?`<button class="good" data-request-action="confirmed" data-id="${r.id}">Confirm</button><button class="danger" data-request-action="cancelled" data-id="${r.id}">Reject</button>`:status==='confirmed'?`<button class="danger" data-request-action="cancelled" data-id="${r.id}">Cancel Booking</button>`:'—';
     return `<tr><td><b>${esc(r.customer_name)}</b></td><td><a href="tel:${esc(r.customer_mobile)}">${esc(r.customer_mobile)}</a></td><td>${esc(r.pickup_location)}</td><td>${esc(r.destination)}</td><td>${esc(vehicle?.vehicle_name||'Vehicle')}</td><td>${esc(r.trip_date||'—')}</td><td>${esc(String(r.trip_time||'—').slice(0,5))}</td><td>₹${esc(r.estimated_fare??0)}</td><td>₹${esc(r.estimated_toll??0)}</td><td><span class="status ${status==='confirmed'?'confirmed':status==='cancelled'?'cancelled':'pending'}">${esc(r.status||'pending')}</span></td><td><div class="actions">${actions}</div></td></tr>`;
   }).join(''):'<tr><td colspan="11">सध्या Marketplace Booking Request उपलब्ध नाही.</td></tr>';
 }
 async function updateMarketplaceRequest(id,next){
   const {error}=await db.from('marketplace_booking_requests').update({status:next}).eq('id',id);
   if(error){msg('marketMsg','Booking Request Status बदलता आला नाही: '+error.message,'error');return}
-  msg('marketMsg',next==='confirmed'?'Booking Request Confirm केली.':'Booking Request Reject केली.','success');
+  msg('marketMsg',next==='confirmed'?'Booking Request Confirm केली.':(next==='cancelled'?'Booking Request Cancel केली.':'Booking Request Reject केली.'),'success');
   await loadMarketplaceRequests();
 }
 function statusPill(s){return `<span class="status ${s==='approved'?'confirmed':s==='rejected'?'cancelled':'pending'}">${esc(s||'pending')}</span>`}
@@ -120,7 +120,8 @@ document.addEventListener('click',async e=>{
   let requestAction=e.target.closest('[data-request-action]');
   if(requestAction){
     const next=requestAction.dataset.requestAction;
-    if(!confirm(next==='confirmed'?'ही Booking Request Confirm करायची आहे का?':'ही Booking Request Reject करायची आहे का?'))return;
+    const prompt=next==='confirmed'?'ही Booking Request Confirm करायची आहे का?':(next==='cancelled'?'ही Booking Request Cancel करायची आहे का?':'ही Booking Request Reject करायची आहे का?');
+    if(!confirm(prompt))return;
     requestAction.disabled=true;await updateMarketplaceRequest(requestAction.dataset.id,next);return;
   }
   let a=e.target.closest('[data-market-action]');
