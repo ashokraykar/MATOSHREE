@@ -73,7 +73,7 @@ th{color:var(--muted);font-size:12px;white-space:nowrap}a{color:#7a293b}
 'use strict';
 const URL='https://ywbgpyrevwdiymymtlxy.supabase.co';
 const KEY='sb_publishable_i5e8pBYCYMEbHGTpL8gRXA_mSv-dCBR';
-const db=window.supabase.createClient(URL,KEY,{auth:{storageKey:'matoshree-driver-auth'}});
+const db=window.supabase.createClient(URL,KEY,{auth:{storageKey:'matoshree-driver-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
 const $=id=>document.getElementById(id);
 let driver=null;
 function notice(id,text,kind){const el=$(id);el.textContent=text;el.className='notice'+(kind?' '+kind:'');el.classList.remove('hidden')}
