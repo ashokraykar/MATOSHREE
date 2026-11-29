@@ -176,6 +176,9 @@ footer .footer-grid p{line-height:1.7}
 .marketplace-fleet-head h3{font-family:Georgia,'Times New Roman',serif;color:#641C2A;font-size:25px;margin:8px 0}
 .marketplace-fleet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
 .marketplace-vehicle-card{background:#FFFCF6;border:1px solid #E4D5C3;border-radius:12px;padding:18px;box-shadow:0 8px 24px #4b22220d}
+.marketplace-vehicle-photo{display:block;width:100%;height:190px;object-fit:cover;object-position:center;border-radius:9px;margin:0 0 14px;background:#eee3d7}
+.marketplace-photo-placeholder{display:flex;align-items:center;justify-content:center;min-height:190px;margin-bottom:14px;border-radius:9px;background:linear-gradient(135deg,#f6ecde,#e8d8c5);color:#765b4e;font-weight:700;text-align:center;padding:20px}
+.marketplace-photo-caption{margin:-8px 0 12px;color:#85736d;font-size:11px}
 .marketplace-vehicle-card h4{margin:0 0 8px;color:#641C2A;font:600 21px Georgia,'Times New Roman',serif}
 .marketplace-vehicle-number{color:#806D68;font-size:13px;letter-spacing:.04em}
 .marketplace-vehicle-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin:13px 0;color:#56383A;font-weight:700}
@@ -192,6 +195,9 @@ footer .footer-grid p{line-height:1.7}
 .market-booking-overlay.open{display:flex}
 .market-booking-dialog{width:min(100%,560px);max-height:92vh;overflow:auto;background:#fffdf9;color:#241b1b;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0004}
 .market-booking-dialog h3{margin:0 40px 8px 0;font-size:24px}
+.market-booking-vehicle-photo{margin:12px 0 16px;text-align:center}
+.market-booking-vehicle-photo img{display:block;width:100%;height:190px;object-fit:cover;object-position:center;border-radius:12px;background:#eee3d7}
+.market-booking-vehicle-photo small{display:block;margin-top:5px;color:#85736d;font-size:11px}
 .market-booking-close{float:right;border:0;background:#f3e9e7;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
 .market-booking-form{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
 .booking-step{grid-column:1/-1;border:1px solid #ead9c7;border-radius:14px;background:#fff;padding:15px}
@@ -469,19 +475,19 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
 <p class="sub">तुमच्या प्रवासासाठी योग्य गाडी निवडा. फोटोवर किंवा बुकिंग बटणावर क्लिक करून चौकशी करा.</p>
 <div class="fleet fleet-photo-grid">
 <a class="veh" data-rate="12" data-veh="Dzire" href="https://wa.me/917083374944" rel="noopener" target="_blank">
-<img alt="MATOSHREE Tours Dzire car" class="veh-photo" loading="lazy" src="dzire.jpg"/>
+<img alt="MATOSHREE Tours Dzire car" class="veh-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/28/Maruti_Suzuki_Swift_Dzire_sedan.jpg"/>
 <div class="veh-info"><div><strong>Dzire</strong><span>लहान कुटुंब व शहर प्रवास</span><small class="veh-capacity" data-en="4 passengers" data-mr="४ प्रवासी">४ प्रवासी</small><em class="go">WhatsApp बुकिंग →</em></div><div class="seats">₹12<small>प्रति किमी</small></div></div>
 </a>
 <a class="veh" data-rate="20" data-veh="Cruiser" href="https://wa.me/917083374944" rel="noopener" target="_blank">
-<img alt="MATOSHREE Tours Cruiser vehicle" class="veh-photo" loading="lazy" src="cruiser.jpg"/>
+<img alt="MATOSHREE Tours Cruiser vehicle" class="veh-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/17/ForceTravellerside.JPG"/>
 <div class="veh-info"><div><strong>Cruiser</strong><span>मोठे ग्रुप व सहली</span><small class="veh-capacity" data-en="15 passengers" data-mr="१५ प्रवासी">१५ प्रवासी</small><em class="go">WhatsApp बुकिंग →</em></div><div class="seats">₹20<small>प्रति किमी</small></div></div>
 </a>
 <a class="veh" data-rate="15" data-veh="Scorpio" href="https://wa.me/917083374944" rel="noopener" target="_blank">
-<img alt="MATOSHREE Tours Scorpio SUV" class="veh-photo" loading="lazy" src="scorpio.jpg"/>
+<img alt="MATOSHREE Tours Scorpio SUV" class="veh-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/80/Mahindra_Scorpio.JPG"/>
 <div class="veh-info"><div><strong>Scorpio</strong><span>कुटुंब व लांबचा प्रवास</span><small class="veh-capacity" data-en="9 passengers" data-mr="९ प्रवासी">९ प्रवासी</small><em class="go">WhatsApp बुकिंग →</em></div><div class="seats">₹15<small>प्रति किमी</small></div></div>
 </a>
 <a class="veh" data-rate="15" data-veh="Ertiga" href="https://wa.me/917083374944" rel="noopener" target="_blank">
-<img alt="MATOSHREE Tours Ertiga family vehicle" class="veh-photo" loading="lazy" src="ertiga.jpg"/>
+<img alt="MATOSHREE Tours Ertiga family vehicle" class="veh-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Maruti_Suzuki_Ertiga%283%29.jpg/1280px-Maruti_Suzuki_Ertiga%283%29.jpg"/>
 <div class="veh-info"><div><strong>Ertiga</strong><span>आरामदायी कौटुंबिक प्रवास</span><small class="veh-capacity" data-en="7 passengers" data-mr="७ प्रवासी">७ प्रवासी</small><em class="go">WhatsApp बुकिंग →</em></div><div class="seats">₹15<small>प्रति किमी</small></div></div>
 </a>
 </div>
@@ -518,12 +524,13 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
 <section id="gallery">
 <div class="kicker">Travel moments</div><h2>प्रवास गॅलरी</h2><p class="sub">मातोश्रीच्या वाहनांचे प्रत्यक्ष फोटो — तुमच्या प्रवासासाठी उपलब्ध गाड्या.</p>
 <div class="gallery">
-<figure><img alt="Dzire – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="gallery-dzire.jpg"/><figcaption>निसर्गरम्य सहली</figcaption></figure>
-<figure><img alt="Ertiga – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="gallery-ertiga.jpg"/><figcaption>वीकेंड गेटवे</figcaption></figure>
-<figure><img alt="Scorpio – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="gallery-scorpio.jpg"/><figcaption>शहर प्रवास</figcaption></figure>
-<figure><img alt="Cruiser – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="gallery-cruiser.jpg"/><figcaption>वारसा आणि देवदर्शन</figcaption></figure>
+<figure><img alt="Dzire – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/28/Maruti_Suzuki_Swift_Dzire_sedan.jpg"/><figcaption>निसर्गरम्य सहली</figcaption></figure>
+<figure><img alt="Ertiga – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Maruti_Suzuki_Ertiga%283%29.jpg/1280px-Maruti_Suzuki_Ertiga%283%29.jpg"/><figcaption>वीकेंड गेटवे</figcaption></figure>
+<figure><img alt="Scorpio – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/80/Mahindra_Scorpio.JPG"/><figcaption>शहर प्रवास</figcaption></figure>
+<figure><img alt="Cruiser – MATOSHREE Tours &amp; Travels" decoding="async" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/17/ForceTravellerside.JPG"/><figcaption>वारसा आणि देवदर्शन</figcaption></figure>
 
 </div>
+<p class="market-booking-note" style="margin-top:12px">फोटो श्रेय: Dzire — <a href="https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Swift_Dzire_sedan.jpg" target="_blank" rel="noopener">MikeSense80 (CC BY 2.0)</a>; Scorpio — <a href="https://commons.wikimedia.org/wiki/File:Mahindra_Scorpio.JPG" target="_blank" rel="noopener">Daewoo-Chevrolet (Public Domain)</a>; Ertiga — <a href="https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(3).jpg" target="_blank" rel="noopener">Akashpbrahmavar (CC0)</a>; Traveller — <a href="https://commons.wikimedia.org/wiki/File:ForceTravellerside.JPG" target="_blank" rel="noopener">OnkelFordTaunus (CC BY-SA 3.0)</a>. हे प्रतिनिधी मॉडेल फोटो आहेत.</p>
 </section>
 <section id="testimonials">
 <div class="kicker">Guest feedback</div><h2>ग्राहकांचे अनुभव</h2>
@@ -844,6 +851,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     <button type="button" class="market-booking-close" id="marketBookingClose" aria-label="Close">×</button>
     <h3 id="marketBookingTitle">पार्टनर वाहन बुकिंग</h3>
     <p class="market-booking-note" id="marketBookingVehicleInfo">निवडलेले पार्टनर वाहन</p>
+    <div class="market-booking-vehicle-photo" id="marketBookingVehiclePhoto" aria-live="polite"></div>
     <form class="market-booking-form" id="marketBookingForm">
       <section class="booking-step full" aria-labelledby="bookingStepOneTitle">
         <div class="booking-step-heading"><span class="booking-step-number">01</span><div><h4 id="bookingStepOneTitle">प्रवासाची माहिती</h4><p>प्रवास कुठून आणि कुठे करायचा ते भरा.</p></div></div>
@@ -891,8 +899,21 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   if(!state||!grid||!wrap||!overlay||!form)return;
   var selectedVehicle=null,routeEstimate=null,checkedOnce=false;
   function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function vehiclePhoto(v){
+    var name=String(v.vehicle_name||'').toLowerCase();
+    if(/dzire|swift/.test(name))return {src:'https://upload.wikimedia.org/wikipedia/commons/2/28/Maruti_Suzuki_Swift_Dzire_sedan.jpg',alt:'Maruti Suzuki Dzire',label:'Dzire मॉडेलचा प्रतिनिधी फोटो'};
+    if(/ertiga/.test(name))return {src:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Maruti_Suzuki_Ertiga%283%29.jpg/1280px-Maruti_Suzuki_Ertiga%283%29.jpg',alt:'Maruti Suzuki Ertiga',label:'Ertiga मॉडेलचा प्रतिनिधी फोटो'};
+    if(/scorpio/.test(name))return {src:'https://upload.wikimedia.org/wikipedia/commons/8/80/Mahindra_Scorpio.JPG',alt:'Mahindra Scorpio',label:'Scorpio मॉडेलचा प्रतिनिधी फोटो'};
+    if(/cruiser|traveller|traveler|tempo|force/.test(name))return {src:'https://upload.wikimedia.org/wikipedia/commons/1/17/ForceTravellerside.JPG',alt:'Force Traveller',label:'Traveller मॉडेलचा प्रतिनिधी फोटो'};
+    return null;
+  }
+  function setSelectedVehiclePhoto(v){
+    var box=document.getElementById('marketBookingVehiclePhoto'),photo=vehiclePhoto(v);
+    if(!photo){box.innerHTML='<div class="marketplace-photo-placeholder">🚘<br>या वाहनाचा फोटो लवकरच उपलब्ध होईल</div>';return}
+    box.innerHTML='<img src="'+photo.src+'" alt="'+photo.alt+'" loading="eager"><small>'+photo.label+' — प्रत्यक्ष वाहनाचा रंग/स्थिती वेगळी असू शकते.</small>';
+  }
   function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-  function openModal(v){selectedVehicle=v;routeEstimate=null;checkedOnce=false;form.reset();document.getElementById('marketBookingVehicleInfo').textContent=(v.vehicle_name||'Partner Vehicle')+' • '+(v.vehicle_number||'')+' • ₹'+(Number(v.rate_per_km)||0)+'/किमी';estimate.textContent='प्रथम प्रवासाची माहिती भरा आणि अंतर व वेळ तपासा. त्यानंतर ग्राहकाची माहिती भरून Booking पाठवा.';calculateBtn.disabled=false;calculateBtn.textContent='अंतर व वेळ तपासा';submit.disabled=true;submit.textContent='अंदाज तपासल्यानंतर बुकिंग विनंती पाठवा';overlay.classList.add('open');document.body.style.overflow='hidden'}
+  function openModal(v){selectedVehicle=v;routeEstimate=null;checkedOnce=false;form.reset();document.getElementById('marketBookingVehicleInfo').textContent=(v.vehicle_name||'Partner Vehicle')+' • '+(v.vehicle_number||'')+' • ₹'+(Number(v.rate_per_km)||0)+'/किमी';setSelectedVehiclePhoto(v);estimate.textContent='प्रथम प्रवासाची माहिती भरा आणि अंतर व वेळ तपासा. त्यानंतर ग्राहकाची माहिती भरून Booking पाठवा.';calculateBtn.disabled=false;calculateBtn.textContent='अंतर व वेळ तपासा';submit.disabled=true;submit.textContent='अंदाज तपासल्यानंतर बुकिंग विनंती पाठवा';overlay.classList.add('open');document.body.style.overflow='hidden'}
   document.getElementById('marketBookingClose').addEventListener('click',closeModal);
   calculateBtn.addEventListener('click',function(){if(!checkedOnce)calcRoute().catch(function(){});});
   overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
@@ -951,7 +972,9 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       rows.forEach(function(v){
         var name=esc(v.vehicle_name||'Partner Vehicle'),number=esc(v.vehicle_number||''),capacity=Number(v.passenger_capacity)||0,rate=Number(v.rate_per_km)||0;
         var card=document.createElement('article');card.className='marketplace-vehicle-card';
-        card.innerHTML='<h4>'+name+'</h4><div class="marketplace-vehicle-number">गाडी क्रमांक: '+number+'</div><div class="marketplace-vehicle-meta"><span>👥 '+capacity+' प्रवासी</span><span class="marketplace-vehicle-rate">₹'+rate+'/किमी</span></div><button type="button" class="marketplace-vehicle-action">थेट बुकिंग करा</button>';
+        var photo=vehiclePhoto(v);
+        var photoMarkup=photo?'<img class="marketplace-vehicle-photo" src="'+photo.src+'" alt="'+photo.alt+'" loading="lazy"><p class="marketplace-photo-caption">'+photo.label+'</p>':'<div class="marketplace-photo-placeholder">🚘<br>या वाहनाचा फोटो लवकरच उपलब्ध होईल</div>';
+        card.innerHTML=photoMarkup+'<h4>'+name+'</h4><div class="marketplace-vehicle-number">गाडी क्रमांक: '+number+'</div><div class="marketplace-vehicle-meta"><span>👥 '+capacity+' प्रवासी</span><span class="marketplace-vehicle-rate">₹'+rate+'/किमी</span></div><button type="button" class="marketplace-vehicle-action">थेट बुकिंग करा</button>';
         card.querySelector('button').addEventListener('click',function(){openModal(v)});grid.appendChild(card);
       });
     })
