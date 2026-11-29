@@ -23,7 +23,7 @@
 <div id="marketMsg" class="notice hidden"></div>
 <section id="ownersPanel"><h2>Owner Registrations</h2><div class="tablewrap"><table><thead><tr><th>नाव</th><th>Email</th><th>Mobile</th><th>Address</th><th>Status</th><th>Action</th></tr></thead><tbody id="ownerRows"></tbody></table></div></section>
 <section id="driversPanel" class="hidden"><h2>Driver Registrations</h2><div class="tablewrap"><table><thead><tr><th>नाव</th><th>Email</th><th>Mobile</th><th>Licence</th><th>Status</th><th>Action</th></tr></thead><tbody id="driverRows"></tbody></table></div></section>
-<section id="marketVehiclesPanel" class="hidden"><h2>Marketplace Vehicle Registrations</h2><div class="tablewrap"><table><thead><tr><th>वाहन</th><th>नंबर</th><th>Capacity</th><th>Rate/km</th><th>Owner ID</th><th>Status</th><th>Available</th><th>Action</th></tr></thead><tbody id="marketVehicleRows"></tbody></table></div></section>
+<section id="marketVehiclesPanel" class="hidden"><h2>Marketplace Vehicle Registrations</h2><div class="tablewrap"><table><thead><tr><th>वाहन</th><th>नंबर</th><th>Capacity</th><th>Rate/km</th><th>Owner ID</th><th>Assigned Driver</th><th>Status</th><th>Available</th><th>Action</th></tr></thead><tbody id="marketVehicleRows"></tbody></table></div></section>
 <section id="requestsPanel" class="hidden">
   <h2>Marketplace Booking Requests</h2>
   <div class="tablewrap">
@@ -102,7 +102,10 @@ function approvalActions(type,id,status){
 function renderMarketplace(){
   $('ownerRows').innerHTML=marketOwners.length?marketOwners.map(x=>`<tr><td><b>${esc(x.full_name)}</b></td><td>${esc(x.email)}</td><td>${esc(x.mobile)}</td><td>${esc(x.address||'—')}</td><td>${statusPill(x.approval_status)}</td><td><div class="actions">${approvalActions('owner',x.id,x.approval_status)}</div></td></tr>`).join(''):'<tr><td colspan="6">Owner नोंदणी उपलब्ध नाही.</td></tr>';
   $('driverRows').innerHTML=marketDrivers.length?marketDrivers.map(x=>`<tr><td><b>${esc(x.full_name)}</b></td><td>${esc(x.email||'—')}</td><td>${esc(x.mobile)}</td><td>${esc(x.licence_number||'—')}</td><td>${statusPill(x.approval_status)}</td><td><div class="actions">${approvalActions('driver',x.id,x.approval_status)}</div></td></tr>`).join(''):'<tr><td colspan="6">Driver नोंदणी उपलब्ध नाही.</td></tr>';
-  $('marketVehicleRows').innerHTML=marketVehicles.length?marketVehicles.map(x=>`<tr><td><b>${esc(x.vehicle_name)}</b></td><td>${esc(x.vehicle_number)}</td><td>${esc(x.passenger_capacity)}</td><td>₹${esc(x.rate_per_km)}</td><td>${esc(x.owner_id)}</td><td>${statusPill(x.approval_status)}</td><td>${x.is_available?'Yes':'No'}</td><td><div class="actions">${approvalActions('marketVehicle',x.id,x.approval_status)}${x.approval_status==='approved'?`<button class="${x.is_available?'danger':'good'}" data-market-availability="${x.id}" data-next="${!x.is_available}">${x.is_available?'Unavailable':'Available'}</button>`:''}</div></td></tr>`).join(''):'<tr><td colspan="8">Marketplace Vehicle नोंदणी उपलब्ध नाही.</td></tr>';
+  $('marketVehicleRows').innerHTML=marketVehicles.length?marketVehicles.map(x=>{
+    const driverOptions=marketDrivers.map(d=>'<option value="'+esc(d.id)+'" '+(d.id===x.driver_id?'selected':'')+' '+(d.approval_status==='approved'?'':'disabled')+'>'+esc(d.full_name)+' — '+esc(d.approval_status)+'</option>').join('');
+    return '<tr><td><b>'+esc(x.vehicle_name)+'</b></td><td>'+esc(x.vehicle_number)+'</td><td>'+esc(x.passenger_capacity)+'</td><td>₹'+esc(x.rate_per_km)+'</td><td>'+esc(x.owner_id)+'</td><td><select aria-label="Driver नेमा" data-driver-select="'+x.id+'" '+(x.approval_status==='approved'?'':'disabled')+' style="min-width:180px"><option value="">— Driver नेमलेला नाही —</option>'+driverOptions+'</select><button class="secondary" data-assign-driver="'+x.id+'" style="margin-top:6px" '+(x.approval_status==='approved'?'':'disabled')+'>Assign Driver</button></td><td>'+statusPill(x.approval_status)+'</td><td>'+(x.is_available?'Yes':'No')+'</td><td><div class="actions">'+approvalActions('marketVehicle',x.id,x.approval_status)+(x.approval_status==='approved'?'<button class="'+(x.is_available?'danger':'good')+'" data-market-availability="'+x.id+'" data-next="'+(!x.is_available)+'">'+(x.is_available?'Unavailable':'Available')+'</button>':'')+'</div></td></tr>';
+  }).join(''):'<tr><td colspan="9">Marketplace Vehicle नोंदणी उपलब्ध नाही.</td></tr>';
 }
 async function updateMarketplaceStatus(type,id,next){
   const table=type==='owner'?'marketplace_owners':type==='driver'?'marketplace_drivers':'marketplace_vehicles';
@@ -126,6 +129,22 @@ document.addEventListener('click',async e=>{
     const label=next==='approved'?'मंजूर':next==='rejected'?'Reject':'Suspend';
     if(!confirm('ही नोंद '+label+' करायची आहे का?'))return;
     a.disabled=true;await updateMarketplaceStatus(type,a.dataset.id,next);return;
+  }
+  a=e.target.closest('[data-assign-driver]');
+  if(a){
+    const vehicleId=a.dataset.assignDriver;
+    const select=document.querySelector('[data-driver-select="'+vehicleId+'"]');
+    if(!select){msg('marketMsg','Driver निवडता आला नाही.','error');return}
+    const driverId=select.value||null;
+    if(driverId && !marketDrivers.some(d=>d.id===driverId && d.approval_status==='approved')){
+      msg('marketMsg','फक्त Approved Driver नेमू शकता.','error');return;
+    }
+    if(!confirm(driverId?'निवडलेला Approved Driver या वाहनाला नेमायचा आहे का?':'या वाहनाची Driver नेमणूक काढायची आहे का?'))return;
+    a.disabled=true;
+    const {error}=await db.from('marketplace_vehicles').update({driver_id:driverId}).eq('id',vehicleId).eq('approval_status','approved');
+    if(error)msg('marketMsg','Driver नेमता आला नाही: '+error.message,'error');
+    else msg('marketMsg',driverId?'Driver वाहनाला यशस्वीरीत्या नेमला.':'Driver नेमणूक काढली.','success');
+    await loadMarketplace();return;
   }
   a=e.target.closest('[data-market-availability]');
   if(a){
