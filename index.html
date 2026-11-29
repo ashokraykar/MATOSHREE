@@ -848,7 +848,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       <label>प्रवासाची वेळ<input name="trip_time" type="time" required></label>
       <div class="market-booking-estimate" id="marketBookingEstimate" aria-live="polite">Pickup आणि Destination भरून अंदाजित अंतर व भाडे तपासा.</div>
       <p class="market-booking-note full">अंतर, Driving Time आणि अंदाजे समाप्ती वेळ OpenStreetMap/OSRM मार्गावरून मोजली जाईल. प्रत्यक्ष ट्रॅफिक, थांबे, विश्रांती किंवा विलंबामुळे समाप्ती वेळ बदलू शकते. Toll चे अचूक स्वयंचलित मूल्य उपलब्ध नाही; प्रत्यक्ष Toll वेगळा लागू शकतो. ऑनलाइन/अॅडव्हान्स पेमेंट नाही—प्रवासाच्या वेळी पैसे द्यायचे.</p>
-      <button class="market-booking-submit" id="marketBookingSubmit" type="submit">अंतर व भाडे तपासा</button>
+      <button class="market-booking-submit" id="marketBookingSubmit" type="button">अंतर व वेळ तपासा</button>
     </form>
   </div>
 </div>
@@ -870,8 +870,9 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   var selectedVehicle=null,routeEstimate=null,checkedOnce=false;
   function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-  function openModal(v){selectedVehicle=v;routeEstimate=null;checkedOnce=false;form.reset();document.getElementById('marketBookingVehicleInfo').textContent=(v.vehicle_name||'Partner Vehicle')+' • '+(v.vehicle_number||'')+' • ₹'+(Number(v.rate_per_km)||0)+'/किमी';estimate.textContent='Pickup आणि Destination भरून अंदाजित अंतर व भाडे तपासा.';submit.textContent='अंतर व भाडे तपासा';submit.disabled=false;overlay.classList.add('open');document.body.style.overflow='hidden'}
+  function openModal(v){selectedVehicle=v;routeEstimate=null;checkedOnce=false;form.reset();document.getElementById('marketBookingVehicleInfo').textContent=(v.vehicle_name||'Partner Vehicle')+' • '+(v.vehicle_number||'')+' • ₹'+(Number(v.rate_per_km)||0)+'/किमी';estimate.textContent='Pickup, Destination, तारीख आणि वेळ भरा; अंदाज काढण्यासाठी ग्राहकाचे नाव किंवा मोबाईल आवश्यक नाही.';submit.type='button';submit.textContent='अंतर व वेळ तपासा';submit.disabled=false;overlay.classList.add('open');document.body.style.overflow='hidden'}
   document.getElementById('marketBookingClose').addEventListener('click',closeModal);
+  submit.addEventListener('click',function(){if(!checkedOnce)calcRoute().catch(function(){});});
   overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
   function apiHeaders(){return {'apikey':publicKey,'Authorization':'Bearer '+publicKey,'Content-Type':'application/json','Accept':'application/json'}}
@@ -908,10 +909,10 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
         driveLabel=driveHours?(driveHours+' तास '+driveMins+' मिनिटे'):(driveMins+' मिनिटे');
       routeEstimate={outbound:outbound,returnDistance:ret,total:total,fare:fare,rate:rate,durationMinutes:durationMinutes,tripStartAt:tripStart.toISOString(),estimatedEndAt:estimatedEndAt.toISOString()};checkedOnce=true;
       estimate.innerHTML='एकेरी अंतर: <b>'+outbound.toFixed(1)+' किमी</b>'+(type==='round_trip'?'<br>परतीचे अंतर: <b>'+ret.toFixed(1)+' किमी</b>':'')+'<br>एकूण अंतर: <b>'+total.toFixed(1)+' किमी</b><br>अंदाजित Driving Time: <b>'+driveLabel+'</b><br>अंदाजे समाप्ती वेळ: <b>'+estimatedEndLabel+'</b><br>दर: <b>'+money(rate)+'/किमी</b><br>अंदाजित भाडे: <strong>'+money(fare)+'</strong><br>गाड्यांमधील किमान Buffer: <b>60 मिनिटे</b><br>Toll: <b>अंदाज उपलब्ध नाही</b> — प्रत्यक्ष Toll अतिरिक्त';
-      submit.textContent='बुकिंग विनंती पाठवा';submit.disabled=false;
-    }catch(err){submit.disabled=false;submit.textContent='पुन्हा अंतर तपासा';estimate.textContent=err.message||'मार्ग तपासताना त्रुटी आली.'}
+      submit.type='submit';submit.textContent='बुकिंग विनंती पाठवा';submit.disabled=false;
+    }catch(err){submit.type='button';submit.disabled=false;submit.textContent='पुन्हा अंतर तपासा';estimate.textContent=err.message||'मार्ग तपासताना त्रुटी आली.'}
   }
-  form.addEventListener('change',function(e){if(['trip_type','pickup_location','destination','trip_date','trip_time'].includes(e.target.name)){routeEstimate=null;checkedOnce=false;submit.textContent='अंतर व वेळ तपासा'}});
+  form.addEventListener('change',function(e){if(['trip_type','pickup_location','destination','trip_date','trip_time'].includes(e.target.name)){routeEstimate=null;checkedOnce=false;submit.type='button';submit.textContent='अंतर व वेळ तपासा'}});
   form.addEventListener('submit',function(e){e.preventDefault();if(!checkedOnce||!routeEstimate){calcRoute().catch(function(){});return}
     var fd=new FormData(form),phone=String(fd.get('customer_mobile')||'').replace(/[^0-9]/g,'');if(phone.length<10||phone.length>13){estimate.textContent='कृपया योग्य मोबाईल नंबर भरा.';return}
     var payload={vehicle_id:selectedVehicle.id,customer_name:String(fd.get('customer_name')).trim(),customer_mobile:String(fd.get('customer_mobile')).trim(),pickup_location:String(fd.get('pickup_location')).trim(),destination:String(fd.get('destination')).trim(),estimated_fare:routeEstimate.fare,estimated_toll:0,actual_toll:null,extra_toll_paid_directly:true,status:'pending',trip_date:fd.get('trip_date'),trip_time:fd.get('trip_time'),trip_start_at:routeEstimate.tripStartAt,estimated_duration_minutes:routeEstimate.durationMinutes,trip_type:fd.get('trip_type'),outbound_distance_km:Number(routeEstimate.outbound.toFixed(2)),return_distance_km:Number(routeEstimate.returnDistance.toFixed(2)),rate_per_km:routeEstimate.rate,toll_estimate_status:'unavailable'};
