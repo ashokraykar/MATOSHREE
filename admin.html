@@ -196,8 +196,17 @@ document.addEventListener('click',async e=>{
 });
 $('blockForm').addEventListener('submit',async e=>{e.preventDefault();const s=new Date($('blockStart').value),n=new Date($('blockEnd').value);if(!(n>s)){msg('appMsg','समाप्तीची वेळ सुरुवातीपेक्षा पुढे असावी.','error');return}const {error}=await db.from('vehicle_blocks').insert({vehicle_id:$('blockVehicle').value,start_at:s.toISOString(),end_at:n.toISOString(),reason:$('blockReason').value.trim()});if(error){msg('appMsg','Vehicle block सेव्ह झाला नाही: '+error.message,'error');return}$('blockForm').reset();msg('appMsg','Vehicle block सेव्ह झाला.','success');await load()});
 db.auth.getSession().then(({data,error})=>{
-  if(error){msg('loginMsg','Saved Login Session तपासता आली नाही: '+error.message,'error');return}
-  if(data.session)authorizeAdmin(data.session.user);
+  if(error){
+    msg('loginMsg','Admin Session वाचता आली नाही: '+error.message+' — पुन्हा Login करा.','error');
+    return;
+  }
+  if(data.session){
+    msg('loginMsg','Saved Admin Session मिळाली आहे. Admin अधिकार तपासत आहोत...','');
+    authorizeAdmin(data.session.user);
+  }else{
+    const stored=window.localStorage.getItem('matoshree-admin-auth');
+    msg('loginMsg','Refresh नंतर Supabase ने Admin Session परत दिली नाही. localStorage entry: '+(stored?'आहे':'नाही')+'. कृपया Login करा; पुन्हा F5 केल्यावरही हीच स्थिती असल्यास हा मेसेज पाठवा.','error');
+  }
 });
 })();
 </script></body></html>
