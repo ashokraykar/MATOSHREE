@@ -193,16 +193,22 @@ footer .footer-grid p{line-height:1.7}
 .market-booking-dialog{width:min(100%,560px);max-height:92vh;overflow:auto;background:#fffdf9;color:#241b1b;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0004}
 .market-booking-dialog h3{margin:0 40px 8px 0;font-size:24px}
 .market-booking-close{float:right;border:0;background:#f3e9e7;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
-.market-booking-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.market-booking-form{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.booking-step{grid-column:1/-1;border:1px solid #ead9c7;border-radius:14px;background:#fff;padding:15px}
+.booking-step-heading{display:flex;align-items:center;gap:11px;margin:0 0 13px}
+.booking-step-number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;height:42px;border-radius:12px;background:#f5e8d5;color:#641C2A;font-weight:900}
+.booking-step-heading h4{margin:0;color:#351b25;font-size:17px}
+.booking-step-heading p{margin:2px 0 0;color:#766668;font-size:12px;font-weight:400}
+.booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.booking-fields .full{grid-column:1/-1}
 .market-booking-form label{display:block;font-weight:700;font-size:14px}
 .market-booking-form input,.market-booking-form select{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:11px;border:1px solid #d8caca;border-radius:9px;background:#fff;font:inherit;color:#241b1b}
-.market-booking-form .full{grid-column:1/-1}
-.market-booking-estimate{grid-column:1/-1;background:#f8f0e7;border-radius:12px;padding:13px;font-size:14px}
+.market-booking-estimate{background:#f8f0e7;border-radius:12px;padding:14px;font-size:14px;line-height:1.65;margin-bottom:12px}
 .market-booking-estimate strong{font-size:20px;color:#641C2A}
-.market-booking-submit{grid-column:1/-1;border:0;border-radius:10px;background:#641C2A;color:#fff;padding:13px;font:inherit;font-weight:800;cursor:pointer}
-.market-booking-submit:disabled{opacity:.55;cursor:wait}
-.market-booking-note{font-size:12px;color:#65595a;line-height:1.5;margin:6px 0 0}
-@media(max-width:520px){.market-booking-form{grid-template-columns:1fr}.market-booking-form .full,.market-booking-estimate,.market-booking-submit{grid-column:1}.market-booking-dialog{padding:17px}}
+.market-booking-submit{width:100%;border:0;border-radius:10px;background:#641C2A;color:#fff;padding:13px;font:inherit;font-weight:800;cursor:pointer}
+.market-booking-submit:disabled{opacity:.5;cursor:not-allowed}
+.market-booking-note{font-size:12px;color:#65595a;line-height:1.5;margin:9px 0 0}
+@media(max-width:520px){.booking-fields{grid-template-columns:1fr}.booking-fields .full{grid-column:1}.market-booking-dialog{padding:17px}}
 </style>
 
 </head><body>
@@ -839,16 +845,31 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     <h3 id="marketBookingTitle">पार्टनर वाहन बुकिंग</h3>
     <p class="market-booking-note" id="marketBookingVehicleInfo">निवडलेले पार्टनर वाहन</p>
     <form class="market-booking-form" id="marketBookingForm">
-      <label>ग्राहकाचे नाव<input name="customer_name" required maxlength="120" autocomplete="name"></label>
-      <label>मोबाईल नंबर<input name="customer_mobile" required type="tel" inputmode="numeric" pattern="[0-9+ ()-]{10,16}" maxlength="16" autocomplete="tel"></label>
-      <label class="full">Pickup Location<input name="pickup_location" required maxlength="250" placeholder="उदा. पुणे रेल्वे स्टेशन"></label>
-      <label class="full">Destination<input name="destination" required maxlength="250" placeholder="उदा. परळी वैजनाथ मंदिर"></label>
-      <label>Trip Type<select name="trip_type"><option value="one_way">One Way (एकेरी)</option><option value="round_trip">Round Trip (येणे-जाणे)</option></select></label>
-      <label>प्रवासाची तारीख<input name="trip_date" type="date" required></label>
-      <label>प्रवासाची वेळ<input name="trip_time" type="time" required></label>
-      <div class="market-booking-estimate" id="marketBookingEstimate" aria-live="polite">Pickup आणि Destination भरून अंदाजित अंतर व भाडे तपासा.</div>
-      <p class="market-booking-note full">अंतर, Driving Time आणि अंदाजे समाप्ती वेळ OpenStreetMap/OSRM मार्गावरून मोजली जाईल. प्रत्यक्ष ट्रॅफिक, थांबे, विश्रांती किंवा विलंबामुळे समाप्ती वेळ बदलू शकते. Toll चे अचूक स्वयंचलित मूल्य उपलब्ध नाही; प्रत्यक्ष Toll वेगळा लागू शकतो. ऑनलाइन/अॅडव्हान्स पेमेंट नाही—प्रवासाच्या वेळी पैसे द्यायचे.</p>
-      <button class="market-booking-submit" id="marketBookingSubmit" type="button">अंतर व वेळ तपासा</button>
+      <section class="booking-step full" aria-labelledby="bookingStepOneTitle">
+        <div class="booking-step-heading"><span class="booking-step-number">01</span><div><h4 id="bookingStepOneTitle">प्रवासाची माहिती</h4><p>प्रवास कुठून आणि कुठे करायचा ते भरा.</p></div></div>
+        <div class="booking-fields">
+          <label class="full">Pickup Location<input name="pickup_location" required maxlength="250" placeholder="उदा. पुणे रेल्वे स्टेशन"></label>
+          <label class="full">Destination<input name="destination" required maxlength="250" placeholder="उदा. परळी वैजनाथ मंदिर"></label>
+          <label>Trip Type<select name="trip_type"><option value="one_way">One Way (एकेरी)</option><option value="round_trip">Round Trip (येणे-जाणे)</option></select></label>
+          <label>प्रवासाची तारीख<input name="trip_date" type="date" required></label>
+          <label class="full">प्रवासाची वेळ<input name="trip_time" type="time" required></label>
+        </div>
+      </section>
+      <section class="booking-step full" aria-labelledby="bookingStepTwoTitle">
+        <div class="booking-step-heading"><span class="booking-step-number">02</span><div><h4 id="bookingStepTwoTitle">अंतर, वेळ आणि भाडे</h4><p>प्रवासाचा अंदाज पाहण्यासाठी खालील बटण दाबा.</p></div></div>
+        <div class="market-booking-estimate" id="marketBookingEstimate" aria-live="polite">Pickup, Destination, तारीख आणि वेळ भरल्यानंतर येथे अंतर, Driving Time, अंदाजे समाप्ती वेळ आणि भाडे दिसेल.</div>
+        <button class="market-booking-submit" id="marketRouteCalculate" type="button">अंतर व वेळ तपासा</button>
+        <p class="market-booking-note full">अंदाज OpenStreetMap/OSRM मार्गावर आधारित आहे. प्रत्यक्ष ट्रॅफिक, थांबे किंवा विलंबामुळे समाप्ती वेळ बदलू शकते. Toll अतिरिक्त लागू शकतो.</p>
+      </section>
+      <section class="booking-step full" aria-labelledby="bookingStepThreeTitle">
+        <div class="booking-step-heading"><span class="booking-step-number">03</span><div><h4 id="bookingStepThreeTitle">ग्राहकाची माहिती</h4><p>अंदाज तपासल्यानंतर आपले संपर्क तपशील भरा.</p></div></div>
+        <div class="booking-fields">
+          <label>ग्राहकाचे नाव<input name="customer_name" required maxlength="120" autocomplete="name" placeholder="आपले पूर्ण नाव"></label>
+          <label>मोबाईल नंबर<input name="customer_mobile" required type="tel" inputmode="numeric" pattern="[0-9+ ()-]{10,16}" maxlength="16" autocomplete="tel" placeholder="मोबाईल नंबर"></label>
+        </div>
+        <button class="market-booking-submit" id="marketBookingSubmit" type="submit" disabled>अंदाज तपासल्यानंतर बुकिंग विनंती पाठवा</button>
+        <p class="market-booking-note full">ऑनलाइन किंवा अॅडव्हान्स पेमेंट नाही. भाडे प्रवासाच्या वेळी द्यायचे.</p>
+      </section>
     </form>
   </div>
 </div>
@@ -865,14 +886,15 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   var overlay=document.getElementById('marketBookingOverlay');
   var form=document.getElementById('marketBookingForm');
   var estimate=document.getElementById('marketBookingEstimate');
+  var calculateBtn=document.getElementById('marketRouteCalculate');
   var submit=document.getElementById('marketBookingSubmit');
   if(!state||!grid||!wrap||!overlay||!form)return;
   var selectedVehicle=null,routeEstimate=null,checkedOnce=false;
   function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-  function openModal(v){selectedVehicle=v;routeEstimate=null;checkedOnce=false;form.reset();document.getElementById('marketBookingVehicleInfo').textContent=(v.vehicle_name||'Partner Vehicle')+' • '+(v.vehicle_number||'')+' • ₹'+(Number(v.rate_per_km)||0)+'/किमी';estimate.textContent='Pickup, Destination, तारीख आणि वेळ भरा; अंदाज काढण्यासाठी ग्राहकाचे नाव किंवा मोबाईल आवश्यक नाही.';submit.type='button';submit.textContent='अंतर व वेळ तपासा';submit.disabled=false;overlay.classList.add('open');document.body.style.overflow='hidden'}
+  function openModal(v){selectedVehicle=v;routeEstimate=null;checkedOnce=false;form.reset();document.getElementById('marketBookingVehicleInfo').textContent=(v.vehicle_name||'Partner Vehicle')+' • '+(v.vehicle_number||'')+' • ₹'+(Number(v.rate_per_km)||0)+'/किमी';estimate.textContent='प्रथम प्रवासाची माहिती भरा आणि अंतर व वेळ तपासा. त्यानंतर ग्राहकाची माहिती भरून Booking पाठवा.';calculateBtn.disabled=false;calculateBtn.textContent='अंतर व वेळ तपासा';submit.disabled=true;submit.textContent='अंदाज तपासल्यानंतर बुकिंग विनंती पाठवा';overlay.classList.add('open');document.body.style.overflow='hidden'}
   document.getElementById('marketBookingClose').addEventListener('click',closeModal);
-  submit.addEventListener('click',function(){if(!checkedOnce)calcRoute().catch(function(){});});
+  calculateBtn.addEventListener('click',function(){if(!checkedOnce)calcRoute().catch(function(){});});
   overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
   function apiHeaders(){return {'apikey':publicKey,'Authorization':'Bearer '+publicKey,'Content-Type':'application/json','Accept':'application/json'}}
@@ -891,7 +913,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     var tripStart=new Date(tripDate+'T'+tripTime);
     if(!Number.isFinite(tripStart.getTime())){estimate.textContent='प्रवासाची तारीख किंवा वेळ योग्य नाही.';return}
     if(tripStart.getTime()<=Date.now()){estimate.textContent='कृपया भविष्यातील प्रवासाची तारीख आणि वेळ निवडा.';return}
-    submit.disabled=true;submit.textContent='मार्ग आणि वेळ तपासत आहोत…';estimate.textContent='स्थान शोधत आहोत. कृपया थांबा…';
+    calculateBtn.disabled=true;calculateBtn.textContent='मार्ग आणि वेळ तपासत आहोत…';submit.disabled=true;estimate.textContent='स्थान शोधत आहोत. कृपया थांबा…';
     try{
       var a=await geocode(pickup);await new Promise(function(resolve){setTimeout(resolve,1100)});var b=await geocode(destination);
       var outboundRoute=await getRoute(a,b),
@@ -909,11 +931,11 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
         driveLabel=driveHours?(driveHours+' तास '+driveMins+' मिनिटे'):(driveMins+' मिनिटे');
       routeEstimate={outbound:outbound,returnDistance:ret,total:total,fare:fare,rate:rate,durationMinutes:durationMinutes,tripStartAt:tripStart.toISOString(),estimatedEndAt:estimatedEndAt.toISOString()};checkedOnce=true;
       estimate.innerHTML='एकेरी अंतर: <b>'+outbound.toFixed(1)+' किमी</b>'+(type==='round_trip'?'<br>परतीचे अंतर: <b>'+ret.toFixed(1)+' किमी</b>':'')+'<br>एकूण अंतर: <b>'+total.toFixed(1)+' किमी</b><br>अंदाजित Driving Time: <b>'+driveLabel+'</b><br>अंदाजे समाप्ती वेळ: <b>'+estimatedEndLabel+'</b><br>दर: <b>'+money(rate)+'/किमी</b><br>अंदाजित भाडे: <strong>'+money(fare)+'</strong><br>गाड्यांमधील किमान Buffer: <b>60 मिनिटे</b><br>Toll: <b>अंदाज उपलब्ध नाही</b> — प्रत्यक्ष Toll अतिरिक्त';
-      submit.type='submit';submit.textContent='बुकिंग विनंती पाठवा';submit.disabled=false;
-    }catch(err){submit.type='button';submit.disabled=false;submit.textContent='पुन्हा अंतर तपासा';estimate.textContent=err.message||'मार्ग तपासताना त्रुटी आली.'}
+      calculateBtn.disabled=false;calculateBtn.textContent='अंतर व वेळ पुन्हा तपासा';submit.disabled=false;submit.textContent='बुकिंग विनंती पाठवा';
+    }catch(err){calculateBtn.disabled=false;calculateBtn.textContent='पुन्हा अंतर तपासा';submit.disabled=true;estimate.textContent=err.message||'मार्ग तपासताना त्रुटी आली.'}
   }
-  form.addEventListener('change',function(e){if(['trip_type','pickup_location','destination','trip_date','trip_time'].includes(e.target.name)){routeEstimate=null;checkedOnce=false;submit.type='button';submit.textContent='अंतर व वेळ तपासा'}});
-  form.addEventListener('submit',function(e){e.preventDefault();if(!checkedOnce||!routeEstimate){calcRoute().catch(function(){});return}
+  form.addEventListener('change',function(e){if(['trip_type','pickup_location','destination','trip_date','trip_time'].includes(e.target.name)){routeEstimate=null;checkedOnce=false;calculateBtn.disabled=false;calculateBtn.textContent='अंतर व वेळ तपासा';submit.disabled=true;submit.textContent='अंदाज तपासल्यानंतर बुकिंग विनंती पाठवा';estimate.textContent='प्रवासाची माहिती बदलली आहे. नवीन अंतर व वेळ पुन्हा तपासा.'}});
+  form.addEventListener('submit',function(e){e.preventDefault();if(!checkedOnce||!routeEstimate){estimate.textContent='कृपया प्रथम अंतर व वेळ तपासा.';return}
     var fd=new FormData(form),phone=String(fd.get('customer_mobile')||'').replace(/[^0-9]/g,'');if(phone.length<10||phone.length>13){estimate.textContent='कृपया योग्य मोबाईल नंबर भरा.';return}
     var payload={vehicle_id:selectedVehicle.id,customer_name:String(fd.get('customer_name')).trim(),customer_mobile:String(fd.get('customer_mobile')).trim(),pickup_location:String(fd.get('pickup_location')).trim(),destination:String(fd.get('destination')).trim(),estimated_fare:routeEstimate.fare,estimated_toll:0,actual_toll:null,extra_toll_paid_directly:true,status:'pending',trip_date:fd.get('trip_date'),trip_time:fd.get('trip_time'),trip_start_at:routeEstimate.tripStartAt,estimated_duration_minutes:routeEstimate.durationMinutes,trip_type:fd.get('trip_type'),outbound_distance_km:Number(routeEstimate.outbound.toFixed(2)),return_distance_km:Number(routeEstimate.returnDistance.toFixed(2)),rate_per_km:routeEstimate.rate,toll_estimate_status:'unavailable'};
     submit.disabled=true;submit.textContent='बुकिंग विनंती पाठवत आहोत…';estimate.textContent='तुमची विनंती सेव्ह करत आहोत…';
