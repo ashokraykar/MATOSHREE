@@ -217,6 +217,31 @@ footer .footer-grid p{line-height:1.7}
 @media(max-width:520px){.booking-fields{grid-template-columns:1fr}.booking-fields .full{grid-column:1}.market-booking-dialog{padding:17px}}
 </style>
 
+<style>
+/* Service enquiry and destination discovery refresh */
+#services .svc{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#services .svc p{flex:1}
+.svc-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:#641C2A;text-decoration:none;font-size:13px;font-weight:800;border-bottom:1px solid #C69A55;padding-bottom:4px}
+.svc-link:hover,.svc-link:focus-visible{color:#A87832}
+.destination-filter{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 18px}
+.destination-filter button{border:1px solid #D9C6AD;border-radius:999px;background:#FFFCF6;color:#64494A;padding:9px 16px;font:700 13px inherit;cursor:pointer;transition:all .18s}
+.destination-filter button.active,.destination-filter button:hover{background:#641C2A;border-color:#641C2A;color:#FFF9F0}
+.destination-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.destination-card{overflow:hidden;border:1px solid #E7D9C9;border-radius:14px;background:#FFFCF6;box-shadow:0 8px 25px #4b222208;display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
+.destination-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #4b222218}
+.destination-card[hidden]{display:none!important}
+.destination-card>img{display:block;width:100%;height:170px;object-fit:cover;background:#eee4d9}
+.destination-body{padding:15px 16px 17px;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.destination-type{color:#9B7137;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.destination-body h3{margin:5px 0 6px;color:#641C2A;font:700 20px Georgia,'Times New Roman',serif}
+.destination-body p{color:#806D68;font-size:13px;line-height:1.55;margin:0 0 14px;flex:1}
+.destination-cta{display:inline-flex;align-items:center;justify-content:center;background:#641C2A;color:#FFF9F0;text-decoration:none;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:800}
+.destination-cta:hover{background:#8B3445}
+.destination-credits{margin-top:14px;color:#8A7770;font-size:10px;line-height:1.6}
+.destination-credits a{color:#74533B;text-decoration:underline}
+@media(max-width:900px){.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.destination-grid{grid-template-columns:1fr 1fr;gap:10px}.destination-card>img{height:125px}.destination-body{padding:11px}.destination-body h3{font-size:17px}.destination-body p{font-size:12px}.destination-cta{font-size:11px;padding:8px 9px}.destination-filter{gap:6px}.destination-filter button{font-size:11px;padding:8px 11px}}
+</style>
 </head><body>
 <title>Matoshree Tours &amp; Travels</title>
 <meta content="cover" name="claude:viewport-fit-sides"/>
@@ -417,49 +442,79 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
 <div class="services">
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v2M17 19v2M7.5 16h.01M16.5 16h.01"></path></svg>
-<h3>कार / वाहन भाडे</h3><p>लोकल व आऊटस्टेशन प्रवासासाठी गाड्या भाड्याने उपलब्ध.</p>
-</div>
+<h3>कार / वाहन भाडे</h3><p>लोकल व आऊटस्टेशन प्रवासासाठी गाड्या भाड्याने उपलब्ध.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%AD%E0%A4%BE%E0%A4%A1%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%87%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 15l18-6-3 10-5-3-3 3v-4l-7 0z"></path></svg>
-<h3>एअरपोर्ट पिकअप व ड्रॉप</h3><p>वेळेवर पिकअप आणि ड्रॉप.</p>
-</div>
+<h3>एअरपोर्ट पिकअप व ड्रॉप</h3><p>वेळेवर पिकअप आणि ड्रॉप.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%8F%E0%A4%85%E0%A4%B0%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%AA%E0%A4%BF%E0%A4%95%E0%A4%85%E0%A4%AA%20%E0%A4%95%E0%A4%BF%E0%A4%82%E0%A4%B5%E0%A4%BE%20%E0%A4%A1%E0%A5%8D%E0%A4%B0%E0%A5%89%E0%A4%AA%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0113 0c0 5.3-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
-<h3>फॅमिली ट्रिप व टूर पॅकेज</h3><p>कुटुंबासाठी आरामदायी टूर पॅकेज.</p>
-</div>
+<h3>फॅमिली ट्रिप व टूर पॅकेज</h3><p>कुटुंबासाठी आरामदायी टूर पॅकेज.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AB%E0%A5%85%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A5%80%20%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%20%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A5%85%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v3M9 6h6l2 4H7zM6 10h12v3H6zM5 13v8M19 13v8M9 21v-4h6v4M3 21h18"></path></svg>
-<h3>धार्मिक यात्रा</h3><p>देवदर्शन आणि यात्रांसाठी प्रवास.</p>
-</div>
+<h3>धार्मिक यात्रा</h3><p>देवदर्शन आणि यात्रांसाठी प्रवास.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BF%E0%A4%95%20%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%97%E0%A4%BE%E0%A4%A1%E0%A5%80%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5M7 11.5h.01"></path></svg>
-<h3>हॉटेल बुकिंग</h3><p>राहण्याची सोय आम्ही बुक करून देतो.</p>
-</div>
+<h3>हॉटेल बुकिंग</h3><p>राहण्याची सोय आम्ही बुक करून देतो.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%B9%E0%A5%89%E0%A4%9F%E0%A5%87%E0%A4%B2%20%E0%A4%AC%E0%A5%81%E0%A4%95%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%AE%E0%A4%A6%E0%A4%A4%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 3h10a2 2 0 012 2v10a3 3 0 01-3 3H8a3 3 0 01-3-3V5a2 2 0 012-2zM5 10h14M9 14h.01M15 14h.01M8 21l2-3M16 21l-2-3"></path></svg>
-<h3>रेल्वे / फ्लाईट तिकीट</h3><p>रेल्वे आणि फ्लाईट तिकीट बुकिंग.</p>
-</div>
+<h3>रेल्वे / फ्लाईट तिकीट</h3><p>रेल्वे आणि फ्लाईट तिकीट बुकिंग.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%B0%E0%A5%87%E0%A4%B2%E0%A5%8D%E0%A4%B5%E0%A5%87%20%E0%A4%95%E0%A4%BF%E0%A4%82%E0%A4%B5%E0%A4%BE%20%E0%A4%AB%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%88%E0%A4%9F%20%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A5%80%E0%A4%9F%20%E0%A4%AC%E0%A5%81%E0%A4%95%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%9A%E0%A5%8C%E0%A4%95%E0%A4%B6%E0%A5%80%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16v12H4zM4 11h16M7 17v3M17 17v3M7.5 14h.01M16.5 14h.01"></path></svg>
-<h3>ग्रुप व कॉर्पोरेट टूर</h3><p>मोठ्या ग्रुप आणि कंपनी ट्रिपसाठी.</p>
-</div>
+<h3>ग्रुप व कॉर्पोरेट टूर</h3><p>मोठ्या ग्रुप आणि कंपनी ट्रिपसाठी.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%20%E0%A4%95%E0%A4%BF%E0%A4%82%E0%A4%B5%E0%A4%BE%20%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%9F%E0%A5%82%E0%A4%B0%20%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A5%85%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 <div class="svc">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"></path></svg>
-<h3>कस्टमाईज टूर पॅकेज</h3><p>तुमच्या आवडीनुसार बनवलेले पॅकेज.</p>
-</div>
+<h3>कस्टमाईज टूर पॅकेज</h3><p>तुमच्या आवडीनुसार बनवलेले पॅकेज.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%9D%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%86%E0%A4%B5%E0%A4%A1%E0%A5%80%E0%A4%A8%E0%A5%81%E0%A4%B8%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%AE%E0%A4%BE%E0%A4%88%E0%A4%9C%20%E0%A4%9F%E0%A5%82%E0%A4%B0%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 </div>
 </section>
 <section id="trips">
 <div class="kicker">Destinations</div>
 <h2>लोकप्रिय ठिकाणे</h2>
-<p class="sub">प्रत्येक प्रवास बनवा आनंदी आणि अविस्मरणीय!</p>
-<ul class="trips">
-<li><div class="place">पुणे<small>Pune</small></div></li>
-<li><div class="place">मुंबई<small>Mumbai</small></div></li>
-<li><div class="place">महाराष्ट्र दर्शन<small>Maharashtra Darshan</small></div></li>
-<li><div class="place">धार्मिक यात्रा<small>Religious Yatra</small></div></li>
-<li><div class="place">कस्टमाईज टूर<small>तुमच्या आवडीचे ठिकाण सांगा</small></div></li>
-</ul>
+<p class="sub">तुमच्या आवडीची सहल निवडा आणि मातोश्रीसोबत प्रवासाची योजना करा.</p>
+<div class="destination-filter" role="group" aria-label="ठिकाणांचे प्रकार">
+  <button type="button" class="active" data-filter="all" data-mr="सर्व ठिकाणे" data-en="All places">सर्व ठिकाणे</button>
+  <button type="button" data-filter="nature" data-mr="निसर्ग सहल" data-en="Nature">निसर्ग सहल</button>
+  <button type="button" data-filter="pilgrimage" data-mr="देवदर्शन" data-en="Pilgrimage">देवदर्शन</button>
+  <button type="button" data-filter="beach" data-mr="समुद्रकिनारे" data-en="Beaches">समुद्रकिनारे</button>
+</div>
+<div class="destination-grid" id="destinationGrid">
+  <article class="destination-card" data-category="nature">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Mahabaleshwar_venna_lake.jpg" alt="महाबळेश्वर येथील वेण्णा तलाव" loading="lazy">
+    <div class="destination-body">
+      <span class="destination-type" data-mr="निसर्ग सहल" data-en="Nature escape">निसर्ग सहल</span>
+      <h3 data-mr="महाबळेश्वर" data-en="Mahabaleshwar">महाबळेश्वर</h3>
+      <p data-mr="सह्याद्रीतील हिरवे डोंगर, वेण्णा तलाव आणि निसर्गरम्य पॉइंट्स." data-en="Green Sahyadri hills, Venna Lake and scenic viewpoints.">सह्याद्रीतील हिरवे डोंगर, वेण्णा तलाव आणि निसर्गरम्य पॉइंट्स.</p>
+      <a class="destination-cta" data-mr="ट्रिप प्लॅन करा ↗" data-en="Plan a trip ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%AC%E0%A4%B3%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%20%E0%A4%B8%E0%A4%B9%E0%A4%B2%E0%A5%80%E0%A4%9A%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%87%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">ट्रिप प्लॅन करा ↗</a>
+    </div>
+  </article>
+  <article class="destination-card" data-category="pilgrimage">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Sri_Sai_Baba_Temple_%2C_Shirdi.jpg" alt="शिर्डी साईबाबा समाधी मंदिर परिसर" loading="lazy">
+    <div class="destination-body">
+      <span class="destination-type" data-mr="देवदर्शन" data-en="Pilgrimage">देवदर्शन</span>
+      <h3 data-mr="शिर्डी" data-en="Shirdi">शिर्डी</h3>
+      <p data-mr="साईबाबांच्या समाधी मंदिरासाठी प्रसिद्ध धार्मिक स्थळ." data-en="A well-known pilgrimage destination, home to Sai Baba's Samadhi Mandir.">साईबाबांच्या समाधी मंदिरासाठी प्रसिद्ध धार्मिक स्थळ.</p>
+      <a class="destination-cta" data-mr="ट्रिप प्लॅन करा ↗" data-en="Plan a trip ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%B6%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A5%80%20%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A4%B8%E0%A4%B9%E0%A4%B2%E0%A5%80%E0%A4%9A%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%87%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">ट्रिप प्लॅन करा ↗</a>
+    </div>
+  </article>
+  <article class="destination-card" data-category="pilgrimage">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Bhimashankar_temple%2C_pune.jpg" alt="भीमाशंकर मंदिर" loading="lazy">
+    <div class="destination-body">
+      <span class="destination-type" data-mr="देवदर्शन" data-en="Pilgrimage">देवदर्शन</span>
+      <h3 data-mr="भीमाशंकर" data-en="Bhimashankar">भीमाशंकर</h3>
+      <p data-mr="सह्याद्रीच्या कुशीत वसलेले ज्योतिर्लिंग आणि निसर्गसंपन्न परिसर." data-en="A Jyotirlinga shrine surrounded by the natural beauty of the Sahyadris.">सह्याद्रीच्या कुशीत वसलेले ज्योतिर्लिंग आणि निसर्गसंपन्न परिसर.</p>
+      <a class="destination-cta" data-mr="ट्रिप प्लॅन करा ↗" data-en="Plan a trip ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AD%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%B6%E0%A4%82%E0%A4%95%E0%A4%B0%20%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A4%B8%E0%A4%B9%E0%A4%B2%E0%A5%80%E0%A4%9A%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%87%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">ट्रिप प्लॅन करा ↗</a>
+    </div>
+  </article>
+  <article class="destination-card" data-category="beach">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/A_Beach_at_GanapatiPule.jpg" alt="गणपतीपुळे समुद्रकिनारा आणि मंदिर" loading="lazy">
+    <div class="destination-body">
+      <span class="destination-type" data-mr="समुद्रकिनारा" data-en="Beach escape">समुद्रकिनारा</span>
+      <h3 data-mr="गणपतीपुळे" data-en="Ganpatipule">गणपतीपुळे</h3>
+      <p data-mr="सुंदर समुद्रकिनारा आणि स्वयंभू गणपती मंदिरासाठी प्रसिद्ध." data-en="Known for its scenic beach and the Swayambhu Ganpati temple.">सुंदर समुद्रकिनारा आणि स्वयंभू गणपती मंदिरासाठी प्रसिद्ध.</p>
+      <a class="destination-cta" data-mr="ट्रिप प्लॅन करा ↗" data-en="Plan a trip ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%97%E0%A4%A3%E0%A4%AA%E0%A4%A4%E0%A5%80%E0%A4%AA%E0%A5%81%E0%A4%B3%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A4%B2%E0%A5%80%E0%A4%9A%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%87%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">ट्रिप प्लॅन करा ↗</a>
+    </div>
+  </article>
+</div>
+<p class="destination-credits">ठिकाणांच्या फोटोचे श्रेय: <a href="https://commons.wikimedia.org/wiki/File:Mahabaleshwar_venna_lake.jpg" target="_blank" rel="noopener">Bemax1234</a>, <a href="https://commons.wikimedia.org/wiki/File:Sri_Sai_Baba_Temple_,_Shirdi.jpg" target="_blank" rel="noopener">Nitin3009</a>, <a href="https://commons.wikimedia.org/wiki/File:Bhimashankar_temple,_pune.jpg" target="_blank" rel="noopener">Sumit Sarswat</a>, आणि <a href="https://commons.wikimedia.org/wiki/File:A_Beach_at_GanapatiPule.jpg" target="_blank" rel="noopener">Dmpendse</a>. Creative Commons Attribution-ShareAlike लागू असलेल्या फोटोंसाठी श्रेय व परवान्याचा तपशील लिंकवर उपलब्ध आहे.</p>
 </section>
 <section id="why">
 <div class="kicker">Why Matoshree</div>
@@ -792,6 +847,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     ['#services h2','आमच्या सेवा','Our Services'],
     ['#services .sub','सर्व प्रकारच्या पर्यटनाच्या सुविधा एकाच ठिकाणी.','Travel services for every kind of journey, all in one place.'],
     ['#trips h2','लोकप्रिय ठिकाणे','Popular Destinations'],
+    ['#trips .sub','तुमच्या आवडीची सहल निवडा आणि मातोश्रीसोबत प्रवासाची योजना करा.','Choose a trip you love and plan your journey with Matoshree.'],
     ['#why h2','आम्हीच का?','Why Choose Us?'],
     ['#fleet h2','आमच्या गाड्या','Our Fleet'],
     ['#fleet .sub','गाडी उपलब्धतेनुसार. बुकिंग आधी करा. गाडीवर दाबा, माहिती भरा आणि बुक करा.','Vehicles are subject to availability. Select a vehicle, enter your trip details and book.'],
@@ -812,6 +868,8 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     translations.forEach(function(t){var e=document.querySelector(t[0]);if(e)e.innerHTML=english?t[2]:t[1]});
     document.querySelectorAll('#services .svc h3').forEach(function(e,i){e.textContent=english?serviceEn[i]:serviceMr[i]});
     document.querySelectorAll('#services .svc p').forEach(function(e,i){e.textContent=english?servicePsEn[i]:servicePsMr[i]});
+    document.querySelectorAll('#services .svc-link[data-mr][data-en]').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
+    document.querySelectorAll('#trips [data-mr][data-en]').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
     document.querySelectorAll('#fleet .veh-info span').forEach(function(e,i){e.textContent=english?carEn[i]:carMr[i]});
     document.querySelectorAll('#fleet .veh-capacity').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
     document.querySelectorAll('#fleet .veh-info .go').forEach(function(e){e.textContent=english?'WhatsApp booking →':'WhatsApp बुकिंग →'});
@@ -971,6 +1029,19 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       });
     })
     .catch(function(){state.textContent='पार्टनर वाहनांची माहिती सध्या लोड होत नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.'});
+})();
+</script>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.destination-filter [data-filter]');
+  var cards=document.querySelectorAll('.destination-card');
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      var filter=button.getAttribute('data-filter');
+      buttons.forEach(function(item){item.classList.toggle('active',item===button)});
+      cards.forEach(function(card){card.hidden=filter!=='all'&&card.getAttribute('data-category')!==filter});
+    });
+  });
 })();
 </script>
 </body></html>
