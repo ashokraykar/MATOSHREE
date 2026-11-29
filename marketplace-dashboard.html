@@ -42,8 +42,10 @@ small{color:#777}
 <label>पासवर्ड</label>
 <input id="loginPassword" type="password" required autocomplete="current-password">
 <button class="full" type="submit" id="loginBtn">Login करा</button>
+<button class="full" type="button" id="forgotPasswordBtn" style="margin-top:10px;background:#eee;color:#57202d">पासवर्ड विसरलात? Forgot Password</button>
 </form>
 <div id="loginMsg"></div>
+<div id="forgotMsg" role="status" aria-live="polite"></div>
 </div>
 
 <div id="dashboard" class="hidden">
@@ -186,6 +188,32 @@ async function loadVehicles(){
     list.appendChild(box);
   });
 }
+
+$("forgotPasswordBtn").addEventListener("click",async()=>{
+  const email=$("loginEmail").value.trim().toLowerCase();
+  const out=$("forgotMsg");
+  out.textContent="";
+  if(!email){
+    out.textContent="कृपया आधी तुमचा नोंदणीकृत Owner Email भरा.";
+    $("loginEmail").focus();
+    return;
+  }
+  const btn=$("forgotPasswordBtn");
+  btn.disabled=true;
+  btn.textContent="Reset Email पाठवत आहे...";
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{
+      redirectTo:"https://ashokraykar.github.io/MATOSHREE/reset-password.html"
+    });
+    if(error) throw error;
+    out.textContent="जर हा Email Owner खात्याशी नोंदणीकृत असेल, तर Password Reset लिंक त्या Email वर पाठवली आहे. Inbox आणि Spam तपासा.";
+  }catch(err){
+    out.textContent="Reset Email पाठवता आला नाही: "+err.message;
+  }finally{
+    btn.disabled=false;
+    btn.textContent="पासवर्ड विसरलात? Forgot Password";
+  }
+});
 
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
