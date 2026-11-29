@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATOSHREE Driver Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#2b1718;--muted:#806b62;--gold:#c99b50;--paper:#fbf5eb;--white:#fffdf9;--line:#eadcc8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+header{background:#351b25;color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header strong{font-family:Georgia,serif;font-size:20px}header span{color:#e8c98e;font-size:13px}
+main{max-width:1050px;margin:28px auto;padding:0 16px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px #3c21100b;margin-bottom:16px}
+.login{max-width:440px;margin:7vh auto}.hidden{display:none!important}h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}
+p.sub{color:var(--muted);margin:0 0 18px;font-size:14px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#281715;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#f2e6d4;border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}.full{width:100%;margin-top:14px}
+.notice{padding:12px;border-radius:10px;background:#f5ead8;color:#59412d;margin:12px 0;font-size:14px;line-height:1.5}
+.notice.error{background:#f9e6e4;color:#8c252b}.notice.success{background:#e2f2e7;color:#1d6840}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff0cb;color:#805500}
+.pill.approved{background:#dcefe2;color:#1d6840}.pill.rejected,.pill.suspended{background:#f6e1df;color:#8c252b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}
+.tile p{margin:7px 0;color:var(--muted);font-size:14px}.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:700px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;white-space:nowrap}a{color:#7a293b}
+@media(max-width:650px){main{margin:16px auto}.card{padding:15px}header{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div><strong>MATOSHREE TOURS &amp; TRAVELS</strong><br><span>DRIVER DASHBOARD</span></div>
+  <div class="row"><span id="driverEmail"></span><button id="logoutBtn" class="secondary hidden" type="button">Logout</button></div>
+</header>
+<main>
+  <section id="loginView" class="card login">
+    <h1>Driver Login</h1><p class="sub">फक्त नोंदणीकृत Driver साठी.</p>
+    <div id="loginMsg" class="notice hidden" role="status" aria-live="polite"></div>
+    <form id="loginForm">
+      <label for="email">Driver Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginBtn" class="full" type="submit">Login करा</button>
+      <button id="forgotBtn" class="full secondary" type="button">Forgot Password? / पासवर्ड विसरलात?</button>
+    </form>
+    <div id="resetMsg" class="notice hidden" role="status" aria-live="polite"></div>
+  </section>
+  <section id="dashboardView" class="hidden">
+    <div class="card">
+      <div class="row"><div><h1>Driver Dashboard</h1><p class="sub">तुमची प्रोफाइल, नेमलेली वाहने आणि संबंधित Booking Requests.</p></div><span id="approvalStatus" class="pill">Status तपासत आहे...</span></div>
+      <div class="tiles">
+        <div class="tile"><b>Driver Name</b><p id="driverName">—</p></div>
+        <div class="tile"><b>Mobile</b><p id="driverMobile">—</p></div>
+        <div class="tile"><b>Driving Licence</b><p id="driverLicence">—</p></div>
+        <div class="tile"><b>Email</b><p id="profileEmail">—</p></div>
+      </div>
+      <div id="profileMsg" class="notice hidden"></div>
+    </div>
+    <div class="card">
+      <h2>माझी नेमलेली वाहने</h2><div id="vehiclesMsg" class="notice hidden"></div><div id="vehiclesList" class="tiles"></div>
+    </div>
+    <div class="card">
+      <h2>माझ्या वाहनांच्या Booking Requests</h2>
+      <p class="sub">फक्त तुमच्याशी नेमलेल्या वाहनांच्या विनंत्या येथे दाखवल्या जातात. Driver या पेजवरून Booking Status बदलू शकत नाही.</p>
+      <div id="bookingsMsg" class="notice hidden"></div>
+      <div class="tablewrap"><table><thead><tr><th>ग्राहक</th><th>मोबाईल</th><th>Pickup</th><th>Destination</th><th>तारीख / वेळ</th><th>अंदाजित भाडे</th><th>Status</th></tr></thead><tbody id="bookingRows"><tr><td colspan="7">लोड होत आहे...</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+'use strict';
+const URL='https://ywbgpyrevwdiymymtlxy.supabase.co';
+const KEY='sb_publishable_i5e8pBYCYMEbHGTpL8gRXA_mSv-dCBR';
+const db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let driver=null;
+function notice(id,text,kind){const el=$(id);el.textContent=text;el.className='notice'+(kind?' '+kind:'');el.classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusClass(s){s=String(s||'pending').toLowerCase();return s==='approved'?'approved':(['rejected','suspended'].includes(s)?'rejected':'')}
+function formatDate(date,time){return [date||'',time?String(time).slice(0,5):''].filter(Boolean).join(' ')||'—'}
+
+async function loadDashboard(user){
+  $('loginView').classList.add('hidden');$('dashboardView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('driverEmail').textContent=user.email||'';
+  const {data:profile,error}=await db.from('marketplace_drivers')
+    .select('id,full_name,email,mobile,licence_number,approval_status').eq('id',user.id).maybeSingle();
+  if(error)throw new Error('Driver प्रोफाइल लोड झाली नाही: '+error.message);
+  if(!profile)throw new Error('या Login साठी Driver नोंदणी सापडली नाही. Driver Registration मधील हाच Email वापरा.');
+  driver=profile;
+  $('driverName').textContent=profile.full_name||'—';$('driverMobile').textContent=profile.mobile||'—';
+  $('driverLicence').textContent=profile.licence_number||'—';$('profileEmail').textContent=profile.email||user.email||'—';
+  $('approvalStatus').textContent=profile.approval_status||'pending';$('approvalStatus').className='pill '+statusClass(profile.approval_status);
+  if(profile.approval_status!=='approved'){
+    notice('profileMsg','तुमचे Driver खाते सध्या '+(profile.approval_status||'pending')+' स्थितीत आहे. Admin मंजुरी मिळेपर्यंत वाहन आणि Booking माहिती उपलब्ध होणार नाही.','error');
+    $('vehiclesList').innerHTML='';$('bookingRows').innerHTML='<tr><td colspan="7">Driver खाते मंजूर झाल्यानंतर Booking दिसेल.</td></tr>';return;
+  }
+  hide('profileMsg');await loadAssignedVehicles();
+}
+async function loadAssignedVehicles(){
+  hide('vehiclesMsg');hide('bookingsMsg');$('vehiclesList').innerHTML='';$('bookingRows').innerHTML='<tr><td colspan="7">लोड होत आहे...</td></tr>';
+  const {data:vehicles,error}=await db.from('marketplace_vehicles')
+    .select('id,vehicle_name,vehicle_number,passenger_capacity,rate_per_km,approval_status,is_available')
+    .eq('driver_id',driver.id).eq('approval_status','approved').order('created_at',{ascending:false});
+  if(error)throw new Error('नेमलेली वाहने लोड झाली नाहीत: '+error.message);
+  if(!vehicles||!vehicles.length){
+    notice('vehiclesMsg','सध्या तुमच्या नावावर कोणतेही मंजूर वाहन नेमलेले नाही. Admin शी संपर्क करा.');
+    $('bookingRows').innerHTML='<tr><td colspan="7">वाहन नेमल्यानंतर संबंधित Booking Requests येथे दिसतील.</td></tr>';return;
+  }
+  $('vehiclesList').innerHTML=vehicles.map(v=>'<div class="tile"><b>'+esc(v.vehicle_name)+'</b><p>गाडी क्रमांक: '+esc(v.vehicle_number)+'</p><p>प्रवासी क्षमता: '+esc(v.passenger_capacity)+'</p><p>दर: ₹'+esc(v.rate_per_km)+'/किमी</p><span class="pill approved">'+(v.is_available?'Available':'Unavailable')+'</span></div>').join('');
+  const ids=vehicles.map(v=>v.id);
+  const {data:requests,error:requestError}=await db.from('marketplace_booking_requests')
+    .select('id,vehicle_id,customer_name,customer_mobile,pickup_location,destination,estimated_fare,status,trip_date,trip_time,created_at')
+    .in('vehicle_id',ids).order('created_at',{ascending:false});
+  if(requestError)throw new Error('Booking Requests लोड झाल्या नाहीत: '+requestError.message);
+  if(!requests||!requests.length){$('bookingRows').innerHTML='<tr><td colspan="7">तुमच्या नेमलेल्या वाहनांसाठी सध्या Booking Request नाही.</td></tr>';return}
+  $('bookingRows').innerHTML=requests.map(r=>'<tr><td><b>'+esc(r.customer_name)+'</b></td><td><a href="tel:'+esc(r.customer_mobile)+'">'+esc(r.customer_mobile)+'</a></td><td>'+esc(r.pickup_location)+'</td><td>'+esc(r.destination)+'</td><td>'+esc(formatDate(r.trip_date,r.trip_time))+'</td><td>₹'+esc(r.estimated_fare??0)+'</td><td><span class="pill '+(String(r.status).toLowerCase()==='confirmed'?'approved':'')+'">'+esc(r.status||'pending')+'</span></td></tr>').join('');
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();hide('loginMsg');$('loginBtn').disabled=true;
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});
+    if(error)throw error;await loadDashboard(data.user);
+  }catch(err){
+    await db.auth.signOut();$('dashboardView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');
+    notice('loginMsg',err.message||'Login अयशस्वी.','error');
+  }finally{$('loginBtn').disabled=false}
+});
+$('forgotBtn').addEventListener('click',async()=>{
+  const email=$('email').value.trim().toLowerCase();
+  if(!email){notice('resetMsg','कृपया आधी Driver Registration मधील Email भरा.','error');$('email').focus();return}
+  const btn=$('forgotBtn');btn.disabled=true;btn.textContent='Reset Email पाठवत आहे...';
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://ashokraykar.github.io/MATOSHREE/reset-password.html'});
+    if(error)throw error;
+    notice('resetMsg','जर हा Email नोंदणीकृत असेल तर Password Reset लिंक पाठवली आहे. Gmail Inbox आणि Spam तपासा.','success');
+  }catch(err){notice('resetMsg','Reset Email पाठवता आला नाही: '+err.message,'error')}
+  finally{btn.disabled=false;btn.textContent='Forgot Password? / पासवर्ड विसरलात?'}
+});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload()});
+db.auth.getSession().then(({data,error})=>{if(error)throw error;if(data.session)loadDashboard(data.session.user).catch(err=>notice('profileMsg',err.message,'error'))});
+})();
+</script>
+</body>
+</html>
