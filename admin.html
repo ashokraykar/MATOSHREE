@@ -168,7 +168,7 @@ function setMarketplaceTab(tab,refresh=true){
 async function authorizeAdmin(u){
   const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',u.id).maybeSingle();
   if(error){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('userEmail').textContent='';msg('loginMsg','Admin अधिकार तपासताना अडचण आली: '+error.message+' — Session कायम ठेवली आहे. कृपया Refresh करून पुन्हा प्रयत्न करा किंवा Supabase RLS तपासा.','error');return false}
-  if(!data){await db.auth.signOut();$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('userEmail').textContent='';msg('loginMsg','Access denied: हा Email अधिकृत MATOSHREE Admin नाही.','error');return false}
+  if(!data){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userEmail').textContent=u.email||'';msg('loginMsg','Admin Session जतन झाली आहे, पण admin_users मध्ये तुमच्या User ID ची नोंद वाचता आली नाही. Supabase मधील admin_users SELECT RLS Policy तपासा. Login Session Logout केलेली नाही.','error');return false}
   $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userEmail').textContent=u.email||'';await load();return true;
 }
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginMsg');$('loginBtn').disabled=true;const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){msg('loginMsg','Login अयशस्वी: '+error.message,'error');return}await authorizeAdmin(data.user)});
