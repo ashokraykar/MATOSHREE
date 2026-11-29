@@ -847,7 +847,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       <label>प्रवासाची तारीख<input name="trip_date" type="date" required></label>
       <label>प्रवासाची वेळ<input name="trip_time" type="time" required></label>
       <div class="market-booking-estimate" id="marketBookingEstimate" aria-live="polite">Pickup आणि Destination भरून अंदाजित अंतर व भाडे तपासा.</div>
-      <p class="market-booking-note full">मार्गाचे अंतर OpenStreetMap मार्गावरून अंदाजित केले जाईल. Toll चे अचूक स्वयंचलित मूल्य उपलब्ध नाही; प्रत्यक्ष Toll वेगळा लागू शकतो. ऑनलाइन/अॅडव्हान्स पेमेंट नाही—प्रवासाच्या वेळी पैसे द्यायचे.</p>
+      <p class="market-booking-note full">अंतर, Driving Time आणि अंदाजे समाप्ती वेळ OpenStreetMap/OSRM मार्गावरून मोजली जाईल. प्रत्यक्ष ट्रॅफिक, थांबे, विश्रांती किंवा विलंबामुळे समाप्ती वेळ बदलू शकते. Toll चे अचूक स्वयंचलित मूल्य उपलब्ध नाही; प्रत्यक्ष Toll वेगळा लागू शकतो. ऑनलाइन/अॅडव्हान्स पेमेंट नाही—प्रवासाच्या वेळी पैसे द्यायचे.</p>
       <button class="market-booking-submit" id="marketBookingSubmit" type="submit">अंतर व भाडे तपासा</button>
     </form>
   </div>
@@ -899,13 +899,15 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
         ret=returnRoute?returnRoute.distanceKm:0,
         total=outbound+ret,
         durationMinutes=Math.max(1,Math.ceil((outboundRoute.durationSeconds+(returnRoute?returnRoute.durationSeconds:0))/60)),
+        estimatedEndAt=new Date(tripStart.getTime()+durationMinutes*60000),
+        estimatedEndLabel=estimatedEndAt.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),
         rate=Number(selectedVehicle.rate_per_km)||0,
         fare=Math.round(total*rate),
         driveHours=Math.floor(durationMinutes/60),
         driveMins=durationMinutes%60,
         driveLabel=driveHours?(driveHours+' तास '+driveMins+' मिनिटे'):(driveMins+' मिनिटे');
-      routeEstimate={outbound:outbound,returnDistance:ret,total:total,fare:fare,rate:rate,durationMinutes:durationMinutes,tripStartAt:tripStart.toISOString()};checkedOnce=true;
-      estimate.innerHTML='एकेरी अंतर: <b>'+outbound.toFixed(1)+' किमी</b>'+(type==='round_trip'?'<br>परतीचे अंतर: <b>'+ret.toFixed(1)+' किमी</b>':'')+'<br>एकूण अंतर: <b>'+total.toFixed(1)+' किमी</b><br>अंदाजित Driving Time: <b>'+driveLabel+'</b><br>दर: <b>'+money(rate)+'/किमी</b><br>अंदाजित भाडे: <strong>'+money(fare)+'</strong><br>गाड्यांमधील किमान Buffer: <b>60 मिनिटे</b><br>Toll: <b>अंदाज उपलब्ध नाही</b> — प्रत्यक्ष Toll अतिरिक्त';
+      routeEstimate={outbound:outbound,returnDistance:ret,total:total,fare:fare,rate:rate,durationMinutes:durationMinutes,tripStartAt:tripStart.toISOString(),estimatedEndAt:estimatedEndAt.toISOString()};checkedOnce=true;
+      estimate.innerHTML='एकेरी अंतर: <b>'+outbound.toFixed(1)+' किमी</b>'+(type==='round_trip'?'<br>परतीचे अंतर: <b>'+ret.toFixed(1)+' किमी</b>':'')+'<br>एकूण अंतर: <b>'+total.toFixed(1)+' किमी</b><br>अंदाजित Driving Time: <b>'+driveLabel+'</b><br>अंदाजे समाप्ती वेळ: <b>'+estimatedEndLabel+'</b><br>दर: <b>'+money(rate)+'/किमी</b><br>अंदाजित भाडे: <strong>'+money(fare)+'</strong><br>गाड्यांमधील किमान Buffer: <b>60 मिनिटे</b><br>Toll: <b>अंदाज उपलब्ध नाही</b> — प्रत्यक्ष Toll अतिरिक्त';
       submit.textContent='बुकिंग विनंती पाठवा';submit.disabled=false;
     }catch(err){submit.disabled=false;submit.textContent='पुन्हा अंतर तपासा';estimate.textContent=err.message||'मार्ग तपासताना त्रुटी आली.'}
   }
