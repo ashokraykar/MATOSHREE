@@ -569,7 +569,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
 <div class="field"><label for="vFrom">कुठून (पिकअप)</label><input id="vFrom" maxlength="120" placeholder="उदा. पिंपरी, पुणे" required="" type="text"/></div>
 <div class="field"><label for="vTo">कुठे (ठिकाण)</label><input id="vTo" maxlength="120" placeholder="उदा. महाबळेश्वर" required="" type="text"/></div>
 <a class="btn btn-ghost send" href="https://www.google.com/maps" id="vMap" rel="noopener" target="_blank">Google Maps वर अंतर पाहा ↗</a>
-<div class="field"><label for="vKm">अंतर (किलोमीटर)</label><input id="vKm" inputmode="decimal" min="0.1" placeholder="Google Maps मधील एकेरी अंतर भरा" required="" step="0.1" type="number"/></div>
+<div class="field"><label for="vKm">अंतर (किलोमीटर) — आपोआप मोजले जाईल</label><input id="vKm" inputmode="decimal" min="0.1" placeholder="Pickup आणि Destination वरून अंतर आपोआप भरेल" required="" step="0.1" type="number"/></div>
 <div class="field"><label for="vWay">प्रवासाचा प्रकार</label>
 <select id="vWay"><option value="2">येणे-जाणे (दोन्ही बाजू)</option><option value="1">फक्त एकेरी</option></select></div>
 <div class="fare"><span>अंदाजे भाडे<small id="vRate">₹12 प्रति किलोमीटर</small></span><output id="vFare">₹ 0</output></div>
@@ -594,6 +594,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   var RATE=12,veh='',CAPACITY=60,$=function(i){return document.getElementById(i)};
   var sheet=$('vSheet'),ids=['vName','vPhone','vDate','vPax','vStart','vEnd','vFrom','vTo','vKm','vWay'],el={},lastFocus=null;
   ids.forEach(function(i){el[i]=$(i)});
+  var distanceRequest=0,distanceTimer=null,distanceStatus='',lastDistanceKey='';
   function mult(){return +el.vWay.value||1}
   function msg(){
     var l=['नमस्कार, मला '+veh+' गाडी बुक करायची आहे.'];
@@ -615,13 +616,12 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   function update(){
     var km=parseFloat(el.vKm.value),ok=km>0;
     $('vFare').textContent='₹ '+(ok?Math.round(km*mult()*RATE).toLocaleString('en-IN'):'0');
-    $('vKmNote').textContent=(ok&&mult()==2)?(km+' × 2 = '+(km*2)+' किमी वर भाडे मोजले आहे'):'';
+    $('vKmNote').textContent=distanceStatus||((ok&&mult()==2)?(km+' × 2 = '+(km*2)+' किमी वर भाडे मोजले आहे'):'');
     var o=el.vFrom.value.trim(),d=el.vTo.value.trim(),u='https://www.google.com/maps';
     if(o||d)u='https://www.google.com/maps/dir/?api=1&travelmode=driving'+(o?'&origin='+encodeURIComponent(o):'')+(d?'&destination='+encodeURIComponent(d):'');
     $('vMap').href=u;
     $('vSend').disabled=false;
   }
-  var distanceRequest=0, distanceTimer=null;
   function routeGeocode(address){
     return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(address))
       .then(function(response){if(!response.ok)throw new Error('स्थान शोधता आले नाही.');return response.json()})
@@ -640,33 +640,35 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   }
   function calculateBookingDistance(){
     var request=++distanceRequest;
-    var pickup=el.vFrom.value.trim(),destination=el.vTo.value.trim();
+    var pickup=el.vFrom.value.trim(),destination=el.vTo.value.trim(),key=pickup+'\\n'+destination;
+    if(key===lastDistanceKey)return;
+    lastDistanceKey=key;
     if(!pickup||!destination){
       el.vKm.value='';
-      $('vKmNote').textContent='Pickup आणि Destination दोन्ही भरल्यावर अंतर आपोआप मोजले जाईल.';
+      distanceStatus='Pickup आणि Destination दोन्ही भरल्यावर अंतर आपोआप मोजले जाईल.';
       update();
       return;
     }
     el.vKm.value='';
-    $('vKmNote').textContent='रस्त्याचे अंतर मोजत आहोत…';
+    distanceStatus='रस्त्याचे अंतर मोजत आहोत…';
     update();
     routeGeocode(pickup).then(function(a){
       return new Promise(function(resolve){setTimeout(resolve,1100)}).then(function(){return routeGeocode(destination)}).then(function(b){return routeDistance(a,b)});
     }).then(function(km){
       if(request!==distanceRequest||pickup!==el.vFrom.value.trim()||destination!==el.vTo.value.trim())return;
       el.vKm.value=km.toFixed(1);
-      $('vKmNote').textContent='रस्त्याचे अंदाजित अंतर: '+km.toFixed(1)+' किमी. भाडे आपोआप मोजले आहे.';
+      distanceStatus='रस्त्याचे अंदाजित अंतर: '+km.toFixed(1)+' किमी. भाडे आपोआप मोजले आहे.';
       update();
     }).catch(function(error){
       if(request!==distanceRequest)return;
       el.vKm.value='';
-      $('vKmNote').textContent=(error&&error.message?error.message:'अंतर मोजता आले नाही.')+' कृपया ठिकाण तपासा किंवा Google Maps वापरा.';
+      distanceStatus=(error&&error.message?error.message:'अंतर मोजता आले नाही.')+' कृपया ठिकाण तपासा किंवा Google Maps वापरा. आवश्यक असल्यास अंतर हाताने भरा.';
       update();
     });
   }
   function view(s){$('vForm').hidden=s;$('vSum').hidden=!s;sheet.scrollTop=0}
-  function open(name,rate){lastFocus=document.activeElement;veh=name;RATE=rate||12;CAPACITY=({'Dzire':4,'Cruiser':15,'Scorpio':9,'Ertiga':7})[name]||60;el.vPax.max=CAPACITY;el.vPax.placeholder='कमाल '+CAPACITY+' प्रवासी';el.vPax.value='';el.vPhone.value='';el.vStart.value='';el.vEnd.value='';$('vRate').textContent='₹'+RATE+' प्रति किलोमीटर';$('vTitle').textContent=name+' बुक करा';$('vErr').hidden=true;$('vBookingStatus').hidden=true;$('vBookingStatus').textContent='';$('vSend').disabled=false;$('vSend').textContent='बुकिंग विनंती पाठवा';$('vErr').style.color='var(--c1)';view(false);update();sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){el.vName.focus()},50)}
-  function close(){sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function open(name,rate){lastFocus=document.activeElement;++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;lastDistanceKey='';distanceStatus='';el.vKm.value='';veh=name;RATE=rate||12;CAPACITY=({'Dzire':4,'Cruiser':15,'Scorpio':9,'Ertiga':7})[name]||60;el.vPax.max=CAPACITY;el.vPax.placeholder='कमाल '+CAPACITY+' प्रवासी';el.vPax.value='';el.vPhone.value='';el.vStart.value='';el.vEnd.value='';$('vRate').textContent='₹'+RATE+' प्रति किलोमीटर';$('vTitle').textContent=name+' बुक करा';$('vErr').hidden=true;$('vBookingStatus').hidden=true;$('vBookingStatus').textContent='';$('vSend').disabled=false;$('vSend').textContent='बुकिंग विनंती पाठवा';$('vErr').style.color='var(--c1)';view(false);update();sheet.hidden=false;document.body.style.overflow='hidden';if(el.vFrom.value.trim()&&el.vTo.value.trim())calculateBookingDistance();setTimeout(function(){el.vName.focus()},50)}
+  function close(){++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
   function summary(){
     var rows=[['गाडी',veh],['नाव',el.vName.value.trim()],['मोबाईल',el.vPhone.value.trim()]];
     if(el.vDate.value){var p=el.vDate.value.split('-');rows.push(['तारीख',p[2]+'/'+p[1]+'/'+p[0]])}
@@ -748,8 +750,8 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());el.vDate.min=today.toISOString().slice(0,10);
   ids.forEach(function(i){
     if(i==='vFrom'||i==='vTo'){
-      el[i].addEventListener('input',function(){update();++distanceRequest;clearTimeout(distanceTimer);el.vKm.value='';$('vKmNote').textContent='अंतर मोजण्यासाठी ठिकाण टाइप करणे पूर्ण करा…';update();distanceTimer=setTimeout(calculateBookingDistance,900)});
-      el[i].addEventListener('change',function(){update();++distanceRequest;clearTimeout(distanceTimer);calculateBookingDistance()});
+      el[i].addEventListener('input',function(){update();++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;lastDistanceKey='';el.vKm.value='';distanceStatus='अंतर मोजण्यासाठी ठिकाण टाइप करणे पूर्ण करा…';update();distanceTimer=setTimeout(function(){distanceTimer=null;calculateBookingDistance()},900)});
+      el[i].addEventListener('change',function(){var key=el.vFrom.value.trim()+'\\n'+el.vTo.value.trim();if(distanceTimer!==null){clearTimeout(distanceTimer);distanceTimer=null;calculateBookingDistance()}else if(key!==lastDistanceKey){calculateBookingDistance()}});
     }else{
       el[i].addEventListener('input',update);
       el[i].addEventListener('change',update);
