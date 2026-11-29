@@ -94,7 +94,7 @@ maxlength="15" required>
 <script>
 const SUPABASE_URL="https://ywbgpyrevwdiymymtlxy.supabase.co";
 const SUPABASE_KEY="sb_publishable_i5e8pBYCYMEbHGTpL8gRXA_mSv-dCBR";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'matoshree-owner-auth'}});
 
 const $=id=>document.getElementById(id);
 let currentUser=null;
