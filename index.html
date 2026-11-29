@@ -313,6 +313,8 @@ a.veh:hover{border-color:var(--marigold)}
 .sum dt{color:var(--muted)}
 .sum dd{margin:0;font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
 .sheet-card .vsub{color:var(--muted);margin-top:-8px}
+.fleet-booking-step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px;display:grid;gap:12px}
+.fleet-booking-step .booking-step-heading{margin:0 0 2px}
 .veh strong{display:block;font-size:18px}
 .veh span{color:var(--muted);font-size:14px}
 .seats{flex:none;text-align:right;font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--brand);line-height:1}
@@ -568,72 +570,56 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
 <form autocomplete="on" class="sheet-card" id="vForm">
 <button aria-label="बंद करा" class="x" id="vClose" type="button">✕</button>
 <h3 id="vTitle">गाडी बुक करा</h3>
-<p class="vsub">माहिती भरा. भाडे आपोआप दिसेल.</p>
-<div class="field"><label for="vName">तुमचे नाव</label><input autocomplete="name" id="vName" maxlength="80" placeholder="उदा. सुनील पाटील" required="" type="text"/></div>
-<div class="field"><label for="vPhone">मोबाईल नंबर</label><input autocomplete="tel" id="vPhone" inputmode="tel" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकी मोबाईल नंबर" required="" type="tel"/></div>
-<div class="two">
-<div class="field"><label for="vDate">प्रवासाची तारीख</label><input id="vDate" required="" type="date"/></div>
-<div class="field"><label for="vPax">किती जण?</label><input id="vPax" inputmode="numeric" max="60" min="1" placeholder="4" required="" step="1" type="number"/></div>
-</div>
-<div class="two">
-<div class="field"><label for="vStart">सुरुवातीची वेळ</label><input id="vStart" required="" type="time"/></div>
-<div class="field"><label for="vEnd">अंदाजे समाप्ती वेळ</label><input id="vEnd" required="" type="time"/></div>
-</div>
-<div class="field"><label for="vFrom">कुठून (पिकअप)</label><input id="vFrom" maxlength="120" placeholder="उदा. पिंपरी, पुणे" required="" type="text"/></div>
-<div class="field"><label for="vTo">कुठे (ठिकाण)</label><input id="vTo" maxlength="120" placeholder="उदा. महाबळेश्वर" required="" type="text"/></div>
-<a class="btn btn-ghost send" href="https://www.google.com/maps" id="vMap" rel="noopener" target="_blank">Google Maps वर अंतर पाहा ↗</a>
-<div class="field"><label for="vKm">अंतर (किलोमीटर) — आपोआप मोजले जाईल</label><input id="vKm" inputmode="decimal" min="0.1" placeholder="Pickup आणि Destination वरून अंतर आपोआप भरेल" required="" step="0.1" type="number"/></div>
-<div class="field"><label for="vWay">प्रवासाचा प्रकार</label>
-<select id="vWay"><option value="2">येणे-जाणे (दोन्ही बाजू)</option><option value="1">फक्त एकेरी</option></select></div>
-<div class="fare"><span>अंदाजे भाडे<small id="vRate">₹12 प्रति किलोमीटर</small></span><output id="vFare">₹ 0</output></div>
-<p aria-live="polite" class="note" id="vKmNote"></p>
-<p class="note">टीप: हे फक्त अंदाजे भाडे आहे. टोल, पार्किंग, ड्रायव्हर भत्ता, किमान किलोमीटर आणि इतर लागू शुल्क अंतिम दरात वेगळे असू शकतात. बुकिंग निश्चित करण्यापूर्वी फोनवर दर तपासा.</p>
-<p class="note" hidden="" id="vErr" role="alert" style="color:var(--c1)">कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.</p>
-<button class="btn btn-primary send" id="vNext" type="button">पुढे: माहिती तपासा</button>
+<p class="vsub">तीनही विभाग एकाच फॉर्ममध्ये भरा. अंतर आणि अंदाजे भाडे आपोआप मोजले जाईल.</p>
+
+<section class="booking-step fleet-booking-step">
+  <div class="booking-step-heading"><span class="booking-step-number">01</span><div><h4>प्रवासाची माहिती</h4><p>तारीख, वेळ, प्रवासी आणि प्रवासाचे ठिकाण भरा.</p></div></div>
+  <div class="two">
+    <div class="field"><label for="vDate">प्रवासाची तारीख</label><input id="vDate" required type="date"/></div>
+    <div class="field"><label for="vPax">किती जण?</label><input id="vPax" inputmode="numeric" max="60" min="1" placeholder="4" required step="1" type="number"/></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="vStart">सुरुवातीची वेळ</label><input id="vStart" required type="time"/></div>
+    <div class="field"><label for="vEnd">अंदाजे समाप्ती वेळ</label><input id="vEnd" required type="time"/></div>
+  </div>
+  <div class="field"><label for="vFrom">कुठून (पिकअप)</label><input id="vFrom" maxlength="120" placeholder="उदा. पिंपरी, पुणे" required type="text"/></div>
+  <div class="field"><label for="vTo">कुठे (ठिकाण)</label><input id="vTo" maxlength="120" placeholder="उदा. महाबळेश्वर" required type="text"/></div>
+  <div class="field"><label for="vWay">प्रवासाचा प्रकार</label><select id="vWay"><option value="2">येणे-जाणे (दोन्ही बाजू)</option><option value="1">फक्त एकेरी</option></select></div>
+  <a class="btn btn-ghost send" href="https://www.google.com/maps" id="vMap" rel="noopener" target="_blank">Google Maps वर अंतर पाहा ↗</a>
+</section>
+
+<section class="booking-step fleet-booking-step">
+  <div class="booking-step-heading"><span class="booking-step-number">02</span><div><h4>अंतर आणि भाड्याचा अंदाज</h4><p>Pickup आणि Destination भरल्यावर रस्त्याचे अंतर मोजले जाईल.</p></div></div>
+  <div class="field"><label for="vKm">अंतर (किलोमीटर)</label><input id="vKm" inputmode="decimal" min="0.1" placeholder="अंतर आपोआप भरेल" required step="0.1" type="number"/></div>
+  <p aria-live="polite" class="note" id="vKmNote">अंतर मोजण्यासाठी Pickup आणि Destination भरा.</p>
+  <div class="fare"><span>अंदाजे भाडे<small id="vRate">₹12 प्रति किलोमीटर</small></span><output id="vFare">₹ 0</output></div>
+  <p class="note">टीप: हे फक्त अंदाजे भाडे आहे. टोल, पार्किंग, ड्रायव्हर भत्ता, किमान किलोमीटर आणि इतर लागू शुल्क अंतिम दरात वेगळे असू शकतात. बुकिंग निश्चित करण्यापूर्वी फोनवर दर तपासा.</p>
+</section>
+
+<section class="booking-step fleet-booking-step">
+  <div class="booking-step-heading"><span class="booking-step-number">03</span><div><h4>ग्राहकाची माहिती</h4><p>बुकिंग विनंतीसाठी तुमचा संपर्क तपशील भरा.</p></div></div>
+  <div class="field"><label for="vName">तुमचे नाव</label><input autocomplete="name" id="vName" maxlength="80" placeholder="उदा. सुनील पाटील" required type="text"/></div>
+  <div class="field"><label for="vPhone">मोबाईल नंबर</label><input autocomplete="tel" id="vPhone" inputmode="tel" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकी मोबाईल नंबर" required type="tel"/></div>
+  <p class="note" hidden id="vErr" role="alert" style="color:var(--c1)">कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.</p>
+  <p aria-live="polite" class="note" hidden id="vBookingStatus" role="status" style="color:var(--c1)"></p>
+  <button class="btn btn-primary send" id="vSend" type="submit">बुकिंग विनंती पाठवा</button>
+</section>
 </form>
-<div class="sheet-card" hidden="" id="vSum">
-<button aria-label="बंद करा" class="x" id="vClose2" type="button">✕</button>
-<h3>तुमची बुकिंग माहिती</h3>
-<p class="vsub">सर्व बरोबर आहे का ते तपासा.</p>
-<dl class="sum" id="vRows"></dl>
-<div class="fare"><span>अंदाजे भाडे<small id="vSumNote">₹१२ प्रति किलोमीटर</small></span><output id="vSumFare">₹ 0</output></div>
-<p aria-live="polite" class="note" hidden="" id="vBookingStatus" role="status" style="color:var(--c1)"></p>
-<button class="btn btn-primary send" id="vSend" type="button">बुकिंग विनंती पाठवा</button>
-<button class="btn btn-ghost send" id="vBack" type="button">माहिती बदला</button>
-</div>
 </div>
 <script>
 (function(){
   var RATE=12,veh='',CAPACITY=60,$=function(i){return document.getElementById(i)};
-  var sheet=$('vSheet'),ids=['vName','vPhone','vDate','vPax','vStart','vEnd','vFrom','vTo','vKm','vWay'],el={},lastFocus=null;
+  var sheet=$('vSheet'),form=$('vForm'),ids=['vName','vPhone','vDate','vPax','vStart','vEnd','vFrom','vTo','vKm','vWay'],el={},lastFocus=null;
   ids.forEach(function(i){el[i]=$(i)});
   var distanceRequest=0,distanceTimer=null,distanceStatus='',lastDistanceKey='';
   function mult(){return +el.vWay.value||1}
-  function msg(){
-    var l=['नमस्कार, मला '+veh+' गाडी बुक करायची आहे.'];
-    if(el.vName.value.trim())l.push('नाव: '+el.vName.value.trim());
-    if(el.vPhone.value.trim())l.push('मोबाईल: '+el.vPhone.value.trim());
-    if(el.vDate.value){var p=el.vDate.value.split('-');l.push('तारीख: '+p[2]+'/'+p[1]+'/'+p[0])}
-    if(el.vStart.value)l.push('सुरुवात: '+el.vStart.value);
-    if(el.vEnd.value)l.push('समाप्ती: '+el.vEnd.value);
-    if(el.vPax.value)l.push('प्रवासी: '+el.vPax.value);
-    if(el.vFrom.value.trim())l.push('कुठून: '+el.vFrom.value.trim());
-    if(el.vTo.value.trim())l.push('कुठे: '+el.vTo.value.trim());
-    var km=parseFloat(el.vKm.value);
-    if(km>0){
-      l.push('प्रवास: '+(mult()==2?'येणे-जाणे, एकूण '+(km*2)+' किमी':'एकेरी, '+km+' किमी'));
-      l.push('अंदाजे भाडे: ₹'+Math.round(km*mult()*RATE)+' (₹'+RATE+'/किमी)');
-    }
-    return l.join('\n');
-  }
   function update(){
     var km=parseFloat(el.vKm.value),ok=km>0;
     $('vFare').textContent='₹ '+(ok?Math.round(km*mult()*RATE).toLocaleString('en-IN'):'0');
-    $('vKmNote').textContent=distanceStatus||((ok&&mult()==2)?(km+' × 2 = '+(km*2)+' किमी वर भाडे मोजले आहे'):'');
+    $('vKmNote').textContent=distanceStatus||((ok&&mult()==2)?(km+' × 2 = '+(km*2)+' किमी वर भाडे मोजले आहे'):(ok?'अंदाजित रस्त्याचे अंतर: '+km.toFixed(1)+' किमी':''));
     var o=el.vFrom.value.trim(),d=el.vTo.value.trim(),u='https://www.google.com/maps';
     if(o||d)u='https://www.google.com/maps/dir/?api=1&travelmode=driving'+(o?'&origin='+encodeURIComponent(o):'')+(d?'&destination='+encodeURIComponent(d):'');
     $('vMap').href=u;
-    $('vSend').disabled=false;
   }
   function routeGeocode(address){
     return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(address))
@@ -679,48 +665,49 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       update();
     });
   }
-  function view(s){$('vForm').hidden=s;$('vSum').hidden=!s;sheet.scrollTop=0}
-  function open(name,rate){lastFocus=document.activeElement;++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;lastDistanceKey='';distanceStatus='';el.vKm.value='';veh=name;RATE=rate||12;CAPACITY=({'Dzire':4,'Cruiser':15,'Scorpio':9,'Ertiga':7})[name]||60;el.vPax.max=CAPACITY;el.vPax.placeholder='कमाल '+CAPACITY+' प्रवासी';el.vPax.value='';el.vPhone.value='';el.vStart.value='';el.vEnd.value='';$('vRate').textContent='₹'+RATE+' प्रति किलोमीटर';$('vTitle').textContent=name+' बुक करा';$('vErr').hidden=true;$('vBookingStatus').hidden=true;$('vBookingStatus').textContent='';$('vSend').disabled=false;$('vSend').textContent='बुकिंग विनंती पाठवा';$('vErr').style.color='var(--c1)';view(false);update();sheet.hidden=false;document.body.style.overflow='hidden';if(el.vFrom.value.trim()&&el.vTo.value.trim())calculateBookingDistance();setTimeout(function(){el.vName.focus()},50)}
-  function close(){++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;sheet.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-  function summary(){
-    var rows=[['गाडी',veh],['नाव',el.vName.value.trim()],['मोबाईल',el.vPhone.value.trim()]];
-    if(el.vDate.value){var p=el.vDate.value.split('-');rows.push(['तारीख',p[2]+'/'+p[1]+'/'+p[0]])}
-    rows.push(['सुरुवात',el.vStart.value],['समाप्ती',el.vEnd.value]);
-    if(el.vPax.value)rows.push(['प्रवासी',el.vPax.value]);
-    if(el.vFrom.value.trim())rows.push(['कुठून',el.vFrom.value.trim()]);
-    if(el.vTo.value.trim())rows.push(['कुठे',el.vTo.value.trim()]);
-    var km=parseFloat(el.vKm.value);
-    if(km>0)rows.push(['अंतर',(mult()==2?km+' × 2 = '+(km*2):km)+' किमी']);
-    rows.push(['प्रकार',mult()==2?'येणे-जाणे':'एकेरी']);
-    var box=$('vRows');box.textContent='';
-    rows.forEach(function(r){var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);box.appendChild(d)});
-    $('vSumFare').textContent=$('vFare').textContent;
-    $('vSumNote').textContent=km>0?'₹'+RATE+' प्रति किलोमीटर':'अंतर भरल्यावर भाडे दिसेल';
+  function open(name,rate){
+    lastFocus=document.activeElement;
+    ++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;lastDistanceKey='';distanceStatus='';
+    form.reset();
+    el.vKm.value='';
+    veh=name;RATE=rate||12;CAPACITY=({'Dzire':4,'Cruiser':15,'Scorpio':9,'Ertiga':7})[name]||60;
+    el.vPax.max=CAPACITY;el.vPax.placeholder='कमाल '+CAPACITY+' प्रवासी';
+    $('vRate').textContent='₹'+RATE+' प्रति किलोमीटर';
+    $('vTitle').textContent=name+' बुक करा';
+    $('vErr').hidden=true;$('vErr').textContent='कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.';
+    $('vBookingStatus').hidden=true;$('vBookingStatus').textContent='';
+    $('vSend').disabled=false;$('vSend').textContent='बुकिंग विनंती पाठवा';
+    update();sheet.hidden=false;document.body.style.overflow='hidden';
+    setTimeout(function(){el.vDate.focus()},50);
   }
-  $('vNext').addEventListener('click',function(){
-    var requiredIds=['vName','vPhone','vDate','vPax','vStart','vEnd','vFrom','vTo','vKm'];
-    var invalid=requiredIds.map(function(i){return el[i]}).find(function(x){return !x.checkValidity() || !String(x.value||'').trim()});
-    if(invalid){$('vErr').hidden=false;invalid.focus();invalid.reportValidity();return}
+  function close(){
+    ++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;
+    sheet.hidden=true;document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  async function submitBooking(){
+    var btn=$('vSend'),err=$('vBookingStatus');
+    err.hidden=true;
+    $('vErr').hidden=true;
+    var requiredIds=['vDate','vPax','vStart','vEnd','vFrom','vTo','vKm','vName','vPhone'];
+    var invalid=requiredIds.map(function(i){return el[i]}).find(function(x){return !x.checkValidity()||!String(x.value||'').trim()});
+    if(invalid){$('vErr').textContent='कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.';$('vErr').hidden=false;invalid.focus();invalid.reportValidity();return}
     if(!/^[6-9][0-9]{9}$/.test(el.vPhone.value.trim())){$('vErr').textContent='कृपया योग्य 10 अंकी मोबाईल नंबर भरा.';$('vErr').hidden=false;el.vPhone.focus();return}
     if(el.vEnd.value===el.vStart.value){$('vErr').textContent='सुरुवातीची आणि समाप्तीची वेळ वेगळी असावी.';$('vErr').hidden=false;el.vEnd.focus();return}
     if(+el.vPax.value>CAPACITY){$('vErr').textContent='या '+veh+' गाडीत जास्तीत जास्त '+CAPACITY+' प्रवासी बसू शकतात. कृपया प्रवासी संख्या बदला.';$('vErr').hidden=false;el.vPax.focus();return}
-    $('vErr').textContent='कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.';
-    $('vErr').hidden=true;update();summary();view(true);$('vClose2').focus();
-  });
-  $('vBack').addEventListener('click',function(){view(false)});
-  $('vSend').addEventListener('click',async function(){
-    var btn=$('vSend'), err=$('vBookingStatus');
-    err.hidden=true;
+    if(distanceStatus.indexOf('मोजत आहोत')!==-1){$('vErr').textContent='रस्त्याचे अंतर मोजत आहोत. कृपया पूर्ण होईपर्यंत थांबा.';$('vErr').hidden=false;return}
+    var km=Number(el.vKm.value);
+    if(!Number.isFinite(km)||km<=0){$('vErr').textContent='कृपया योग्य Pickup आणि Destination भरा किंवा अंतर हाताने भरा.';$('vErr').hidden=false;el.vKm.focus();return}
+    var start=new Date(el.vDate.value+'T'+el.vStart.value+':00+05:30');
+    var end=new Date(el.vDate.value+'T'+el.vEnd.value+':00+05:30');
+    if(end<=start)end.setDate(end.getDate()+1);
+    if(start<=new Date()){$('vErr').textContent='प्रवासाची सुरुवात भविष्यातील तारीख आणि वेळेत निवडा.';$('vErr').hidden=false;el.vDate.focus();return}
     var vehicleIds={
       'Cruiser':'e2856765-d39f-445d-bf39-5c55cf781cd2',
       'Dzire':'d9a6718d-29b0-492a-bba7-a46d7b5a697e',
       'Ertiga':'8ff8e368-268e-4e02-b100-c92d7ef3da43',
       'Scorpio':'2c10d9fd-1084-4a63-b919-8479753f9af9'
     };
-    var start=new Date(el.vDate.value+'T'+el.vStart.value+':00+05:30');
-    var end=new Date(el.vDate.value+'T'+el.vEnd.value+':00+05:30');
-    if(end<=start) end.setDate(end.getDate()+1);
-    if(start<=new Date()){err.textContent='प्रवासाची सुरुवात भविष्यातील तारीख आणि वेळेत निवडा.';err.hidden=false;return}
     var payload={
       vehicle_id:vehicleIds[veh],
       customer_name:el.vName.value.trim(),
@@ -731,7 +718,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       start_at:start.toISOString(),
       end_at:end.toISOString()
     };
-    if(!payload.vehicle_id){err.textContent='गाडीची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.';err.hidden=false;return}
+    if(!payload.vehicle_id){$('vErr').textContent='गाडीची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.';$('vErr').hidden=false;return}
     btn.disabled=true;btn.textContent='विनंती पाठवत आहे...';
     try{
       var response=await fetch('https://ywbgpyrevwdiymymtlxy.supabase.co/functions/v1/create-booking',{
@@ -745,32 +732,37 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       });
       var result=await response.json().catch(function(){return {}});
       if(!response.ok){
-        if(response.status===409) throw new Error('या वेळेत ही गाडी आधीच बुक आहे. कृपया दुसरी वेळ किंवा गाडी निवडा.');
+        if(response.status===409)throw new Error('या वेळेत ही गाडी आधीच बुक आहे. कृपया दुसरी वेळ किंवा गाडी निवडा.');
         throw new Error(result.message||result.error||'बुकिंग पाठवता आले नाही. कृपया फोनवर संपर्क करा.');
       }
       btn.textContent='बुकिंग विनंती पाठवली ✓';
       err.style.color='var(--c1)';
       err.textContent='तुमची बुकिंग विनंती मिळाली आहे. MATOSHREE टीम फोन करून बुकिंग निश्चित करेल. Booking ID: '+(result.booking&&result.booking.id?result.booking.id:'प्राप्त');
       err.hidden=false;
-      btn.disabled=true;
     }catch(e){
       err.style.color='var(--c1)';err.textContent=e.message||'काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.';err.hidden=false;
       btn.disabled=false;btn.textContent='बुकिंग विनंती पुन्हा पाठवा';
     }
-  });
-
-  $('vClose2').addEventListener('click',close);
+  }
   var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());el.vDate.min=today.toISOString().slice(0,10);
   ids.forEach(function(i){
     if(i==='vFrom'||i==='vTo'){
-      el[i].addEventListener('input',function(){update();++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;lastDistanceKey='';el.vKm.value='';distanceStatus='अंतर मोजण्यासाठी ठिकाण टाइप करणे पूर्ण करा…';update();distanceTimer=setTimeout(function(){distanceTimer=null;calculateBookingDistance()},900)});
-      el[i].addEventListener('change',function(){var key=el.vFrom.value.trim()+'\\n'+el.vTo.value.trim();if(distanceTimer!==null){clearTimeout(distanceTimer);distanceTimer=null;calculateBookingDistance()}else if(key!==lastDistanceKey){calculateBookingDistance()}});
+      el[i].addEventListener('input',function(){
+        update();++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;lastDistanceKey='';el.vKm.value='';
+        distanceStatus='अंतर मोजण्यासाठी ठिकाण टाइप करणे पूर्ण करा…';update();
+        distanceTimer=setTimeout(function(){distanceTimer=null;calculateBookingDistance()},900);
+      });
+      el[i].addEventListener('change',function(){
+        var key=el.vFrom.value.trim()+'\\n'+el.vTo.value.trim();
+        if(distanceTimer!==null){clearTimeout(distanceTimer);distanceTimer=null;calculateBookingDistance()}
+        else if(key!==lastDistanceKey)calculateBookingDistance();
+      });
     }else{
       el[i].addEventListener('input',update);
       el[i].addEventListener('change',update);
     }
   });
-  $('vForm').addEventListener('submit',function(e){e.preventDefault()});
+  form.addEventListener('submit',function(e){e.preventDefault();submitBooking()});
   $('vClose').addEventListener('click',close);
   sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
   document.addEventListener('keydown',function(e){
