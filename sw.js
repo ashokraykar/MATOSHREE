@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'matoshree-shell-v4';
+const CACHE_NAME = 'matoshree-shell-v5';
 
 const CORE = [
   './',
