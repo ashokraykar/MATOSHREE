@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /driver-dashboard.html
+Disallow: /marketplace-dashboard.html
+Disallow: /reset-password.html
+
+Sitemap: https://matoshreetoursandtravels.in/sitemap.xml
