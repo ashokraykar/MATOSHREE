@@ -202,15 +202,15 @@ function showMfaScreen(user,intro,notice,showQr){
 }
 async function prepareAdminMfa(user){
   pendingAdminUser=user;
-  const {data:aalData,error:aalError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
-  if(aalError) throw aalError;
-  if(aalData?.currentLevel==='aal2') return true;
-
   const {data:factorData,error:factorError}=await db.auth.mfa.listFactors();
   if(factorError) throw factorError;
   const totpFactors=Array.isArray(factorData?.totp)?factorData.totp:[];
   const verifiedFactor=totpFactors.find(f=>f.status==='verified');
+
   if(verifiedFactor){
+    const {data:aalData,error:aalError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(aalError) throw aalError;
+    if(aalData?.currentLevel==='aal2') return true;
     pendingMfaFactorId=verifiedFactor.id;
     mfaMode='challenge';
     $('mfaQr').removeAttribute('src');
