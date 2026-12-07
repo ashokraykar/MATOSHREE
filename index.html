@@ -445,7 +445,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
 <div class="cta-row"><a class="btn btn-primary" href="#fleet">तुमची गाडी निवडा</a><a class="btn btn-ghost" href="#trips">प्रवासाची ठिकाणे</a></div>
 <p class="trust">सुरक्षित प्रवास  ·  उत्तम सेवा  ·  योग्य दर</p>
 </div><div class="hero-visual">
-<img alt="मातोश्री टूर्स अँड ट्रॅव्हल्स - प्रवास तुमचा, काळजी आमची" class="banner" src="hero-banner.webp" loading="eager" fetchpriority="high" decoding="async" width="1024" height="615" width="1024"/>
+<img alt="मातोश्री टूर्स अँड ट्रॅव्हल्स - प्रवास तुमचा, काळजी आमची" class="banner" src="hero-banner.webp" loading="eager" fetchpriority="high" decoding="auto" width="1024" height="615"/>
 <div class="hero-note"><strong>मातोश्री टूर्स &amp; ट्रॅव्हल्स</strong><span>महाराष्ट्र · भारत</span></div>
 </div></div></div>
 <section id="services">
@@ -916,7 +916,13 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     try{localStorage.setItem('matoshree-language',lang)}catch(e){}
   }
   mr.addEventListener('click',function(){setLang('mr')});en.addEventListener('click',function(){setLang('en')});
-  var chosen='mr';try{chosen=localStorage.getItem('matoshree-language')||'mr'}catch(e){}setLang(chosen);
+  var chosen='mr';try{chosen=localStorage.getItem('matoshree-language')||'mr'}catch(e){}
+  if(chosen==='en'){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){setLang('en')})});
+  }else{
+    document.documentElement.lang='mr';
+    mr.classList.add('active');en.classList.remove('active');
+  }
   document.getElementById('year').textContent=new Date().getFullYear();
   var deferred=null,install=document.getElementById('installApp');
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;install.hidden=false});
