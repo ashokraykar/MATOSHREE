@@ -252,9 +252,48 @@ async function authorizeAdmin(u){
   if(!data){document.body.classList.remove('auth-checking');$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userEmail').textContent=u.email||'';msg('loginMsg','Admin Session जतन झाली आहे, पण admin_users मध्ये तुमच्या User ID ची नोंद वाचता आली नाही. Supabase मधील admin_users SELECT RLS Policy तपासा. Login Session Logout केलेली नाही.','error');return false}
   $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');document.body.classList.remove('auth-checking');$('logoutBtn').classList.remove('hidden');$('userEmail').textContent=u.email||'';await load();return true;
 }
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginMsg');$('loginBtn').disabled=true;const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){msg('loginMsg','Login अयशस्वी: '+error.message,'error');return}await authorizeAdmin(data.user)});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();clear('loginMsg');$('loginBtn').disabled=true;
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(error) throw error;
+    await continueAdminAuth(data.user);
+  }catch(err){
+    document.body.classList.remove('auth-checking');
+    $('mfaView').classList.add('hidden');
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    msg('loginMsg','Login/MFA तपासणी पूर्ण झाली नाही: '+(err.message||'Unknown error')+' कृपया पुन्हा प्रयत्न करा.','error');
+  }finally{$('loginBtn').disabled=false}
+});
+$('mfaForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const code=$('mfaCode').value.trim();
+  if(!/^\\d{6}$/.test(code)){msg('mfaMsg','कृपया Authenticator App मधील 6 अंकी Code भरा.','error');return}
+  if(!pendingMfaFactorId){msg('mfaMsg','MFA Factor सापडला नाही. Logout करून पुन्हा Login करा.','error');return}
+  const btn=$('mfaVerifyBtn');btn.disabled=true;btn.textContent='Code तपासत आहे...';
+  try{
+    const {data:challengeData,error:challengeError}=await db.auth.mfa.challenge({factorId:pendingMfaFactorId});
+    if(challengeError) throw challengeError;
+    const {error:verifyError}=await db.auth.mfa.verify({factorId:pendingMfaFactorId,challengeId:challengeData.id,code});
+    if(verifyError) throw verifyError;
+    const {data:aalData,error:aalError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(aalError) throw aalError;
+    if(aalData?.currentLevel!=='aal2') throw new Error('MFA Verify झाले, पण Session AAL2 पर्यंत पोहोचले नाही. कृपया पुन्हा प्रयत्न करा.');
+    const user=pendingAdminUser;
+    $('mfaView').classList.add('hidden');
+    $('mfaQr').removeAttribute('src');$('mfaSecret').textContent='';
+    pendingMfaFactorId=null;mfaMode='';
+    if(!user) throw new Error('Admin Session User सापडला नाही. पुन्हा Login करा.');
+    await authorizeAdmin(user);
+  }catch(err){
+    msg('mfaMsg','Code Verify झाला नाही: '+(err.message||'कृपया नवीन 6 अंकी Code वापरा.'),'error');
+    $('mfaCode').value='';$('mfaCode').focus();
+  }finally{btn.disabled=false;btn.textContent='Code Verify करा आणि Dashboard उघडा'}
+});
 $('forgotPasswordBtn').addEventListener('click',async()=>{clear('resetMsg');const email=$('email').value.trim();if(!email){msg('resetMsg','कृपया आधी Admin Email भरा.','error');$('email').focus();return}const btn=$('forgotPasswordBtn');btn.disabled=true;btn.textContent='Email पाठवत आहे...';const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://ashokraykar.github.io/MATOSHREE/reset-password.html'});btn.disabled=false;btn.textContent='Forgot Password? / Password विसरलात?';if(error){msg('resetMsg','Reset Email पाठवता आला नाही: '+error.message,'error');return}msg('resetMsg','जर हा Email नोंदणीकृत असेल तर Password Reset Email पाठवला आहे. Gmail मधील नवीनतम Email उघडा. जुन्या Reset लिंक वापरू नका.','success')});
-$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('userEmail').textContent=''});$('refreshBtn').addEventListener('click',load);$('statusFilter').addEventListener('change',renderB);
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();pendingAdminUser=null;pendingMfaFactorId=null;mfaMode='';$('appView').classList.add('hidden');$('mfaView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('userEmail').textContent='';$('mfaQr').removeAttribute('src');$('mfaSecret').textContent='';$('mfaCode').value='';document.body.classList.remove('auth-checking')});$('refreshBtn').addEventListener('click',load);$('statusFilter').addEventListener('change',renderB);
 document.addEventListener('click',async e=>{
   const mainTab=e.target.closest('[data-tab]');
   if(mainTab){
@@ -285,11 +324,13 @@ db.auth.getSession().then(async({data,error})=>{
   }
   if(data.session){
     try{
-      await authorizeAdmin(data.session.user);
+      await continueAdminAuth(data.session.user);
     }catch(err){
       document.body.classList.remove('auth-checking');
       $('appView').classList.add('hidden');
+      $('mfaView').classList.add('hidden');
       $('loginView').classList.remove('hidden');
+      $('logoutBtn').classList.remove('hidden');
       msg('loginMsg','Admin Dashboard उघडता आले नाही: '+err.message,'error');
     }
   }else{
