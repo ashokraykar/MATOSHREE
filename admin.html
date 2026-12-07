@@ -270,7 +270,7 @@ $('loginForm').addEventListener('submit',async e=>{
 $('mfaForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const code=$('mfaCode').value.trim();
-  if(!/^\\d{6}$/.test(code)){msg('mfaMsg','कृपया Authenticator App मधील 6 अंकी Code भरा.','error');return}
+  if(!/^\d{6}$/.test(code)){msg('mfaMsg','कृपया Authenticator App मधील 6 अंकी Code भरा.','error');return}
   if(!pendingMfaFactorId){msg('mfaMsg','MFA Factor सापडला नाही. Logout करून पुन्हा Login करा.','error');return}
   const btn=$('mfaVerifyBtn');btn.disabled=true;btn.textContent='Code तपासत आहे...';
   try{
