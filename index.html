@@ -426,6 +426,12 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   .btn,.veh{touch-action:manipulation}
 }
 </style>
+<script>
+window.onTurnstileLoaded = function () {
+  window.dispatchEvent(new Event('matoshree-turnstile-ready'));
+};
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoaded&amp;render=explicit" async defer></script>
 </head><body>
 
 
@@ -672,6 +678,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   <div class="booking-step-heading"><span class="booking-step-number">03</span><div><h4>ग्राहकाची माहिती</h4><p>बुकिंग विनंतीसाठी तुमचा संपर्क तपशील भरा.</p></div></div>
   <div class="field"><label for="vName">तुमचे नाव</label><input autocomplete="name" id="vName" maxlength="80" placeholder="उदा. सुनील पाटील" required type="text"/></div>
   <div class="field"><label for="vPhone">मोबाईल नंबर</label><input autocomplete="tel" id="vPhone" inputmode="tel" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकी मोबाईल नंबर" required type="tel"/></div>
+  <div class="field"><label>सुरक्षा पडताळणी</label><div id="vTurnstile"></div><p class="note" id="vTurnstileNote" aria-live="polite">सुरक्षा पडताळणी लोड होत आहे...</p></div>
   <p class="note" hidden id="vErr" role="alert" style="color:var(--c1)">कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.</p>
   <p aria-live="polite" class="note" hidden id="vBookingStatus" role="status" style="color:var(--c1)"></p>
   <button class="btn btn-primary send" id="vSend" type="submit">बुकिंग विनंती पाठवा</button>
@@ -684,6 +691,47 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
   var sheet=$('vSheet'),form=$('vForm'),ids=['vName','vPhone','vDate','vPax','vStart','vEnd','vFrom','vTo','vKm','vWay'],el={},lastFocus=null;
   ids.forEach(function(i){el[i]=$(i)});
   var distanceRequest=0,distanceTimer=null,distanceStatus='',lastDistanceKey='';
+  var turnstileWidgetId=null,turnstileToken='';
+
+  function resetTurnstile(){
+    turnstileToken='';
+    var note=$('vTurnstileNote');
+    if(note)note.textContent='कृपया सुरक्षा पडताळणी पूर्ण करा.';
+    if(window.turnstile&&turnstileWidgetId!==null){
+      try{window.turnstile.reset(turnstileWidgetId)}catch(error){console.warn('Turnstile reset failed')}
+    }
+  }
+  function ensureTurnstile(){
+    var note=$('vTurnstileNote');
+    if(!window.turnstile||!window.turnstile.render){
+      if(note)note.textContent='सुरक्षा पडताळणी लोड होत आहे...';
+      return;
+    }
+    if(turnstileWidgetId===null){
+      turnstileWidgetId=window.turnstile.render('#vTurnstile',{
+        sitekey:'0x4AAAAAAAGl1tq5e5V_NpCmV',
+        action:'booking',
+        theme:'light',
+        callback:function(token){
+          turnstileToken=token;
+          if(note)note.textContent='सुरक्षा पडताळणी पूर्ण झाली.';
+        },
+        'expired-callback':function(){
+          turnstileToken='';
+          if(note)note.textContent='पडताळणीची वेळ संपली. कृपया पुन्हा प्रयत्न करा.';
+        },
+        'error-callback':function(){
+          turnstileToken='';
+          if(note)note.textContent='सुरक्षा पडताळणी लोड झाली नाही. पेज पुन्हा लोड करून प्रयत्न करा.';
+        }
+      });
+    }else{
+      resetTurnstile();
+    }
+  }
+  window.addEventListener('matoshree-turnstile-ready',function(){
+    if(!sheet.hidden)ensureTurnstile();
+  });
   function mult(){return +el.vWay.value||1}
   function update(){
     var km=parseFloat(el.vKm.value),ok=km>0;
@@ -763,17 +811,25 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
     $('vBookingStatus').hidden=true;$('vBookingStatus').textContent='';
     $('vSend').disabled=false;$('vSend').textContent='बुकिंग विनंती पाठवा';
     update();sheet.hidden=false;document.body.style.overflow='hidden';
+    ensureTurnstile();
     setTimeout(function(){el.vDate.focus()},50);
   }
   function close(){
     ++distanceRequest;clearTimeout(distanceTimer);distanceTimer=null;
     sheet.hidden=true;document.body.style.overflow='';
+    resetTurnstile();
     if(lastFocus&&lastFocus.focus)lastFocus.focus();
   }
   async function submitBooking(){
     var btn=$('vSend'),err=$('vBookingStatus');
     err.hidden=true;
     $('vErr').hidden=true;
+    if(!turnstileToken){
+      err.style.color='var(--c1)';
+      err.textContent='कृपया सुरक्षा पडताळणी पूर्ण होऊ द्या.';
+      err.hidden=false;
+      return;
+    }
     var requiredIds=['vDate','vPax','vStart','vEnd','vFrom','vTo','vKm','vName','vPhone'];
     var invalid=requiredIds.map(function(i){return el[i]}).find(function(x){return !x.checkValidity()||!String(x.value||'').trim()});
     if(invalid){$('vErr').textContent='कृपया सर्व आवश्यक माहिती योग्यरीत्या भरा.';$('vErr').hidden=false;invalid.focus();invalid.reportValidity();return}
@@ -801,7 +857,8 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       pickup_location:el.vFrom.value.trim(),
       destination:el.vTo.value.trim(),
       start_at:start.toISOString(),
-      end_at:end.toISOString()
+      end_at:end.toISOString(),
+      turnstileToken:turnstileToken
     };
     if(!payload.vehicle_id){$('vErr').textContent='गाडीची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.';$('vErr').hidden=false;return}
     btn.disabled=true;btn.textContent='विनंती पाठवत आहे...';
@@ -816,6 +873,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
         body:JSON.stringify(payload)
       });
       var result=await response.json().catch(function(){return {}});
+      resetTurnstile();
       if(!response.ok){
         if(response.status===409)throw new Error('या वेळेत ही गाडी आधीच बुक आहे. कृपया दुसरी वेळ किंवा गाडी निवडा.');
         throw new Error(result.message||result.error||'बुकिंग पाठवता आले नाही. कृपया फोनवर संपर्क करा.');
@@ -825,6 +883,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
       err.textContent='तुमची बुकिंग विनंती मिळाली आहे. MATOSHREE टीम फोन करून बुकिंग निश्चित करेल. Booking ID: '+(result.booking&&result.booking.id?result.booking.id:'प्राप्त');
       err.hidden=false;
     }catch(e){
+      resetTurnstile();
       err.style.color='var(--c1)';err.textContent=e.message||'काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.';err.hidden=false;
       btn.disabled=false;btn.textContent='बुकिंग विनंती पुन्हा पाठवा';
     }
