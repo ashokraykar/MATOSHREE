@@ -811,7 +811,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
         headers:{
           'Content-Type':'application/json',
           'apikey':'sb_publishable_i5e8pBYCYMEbHGTpL8gRXA_mSv-dCBR',
-          'Authorization':'Bearer sb_publishable_i5e8pBYCYMEbHGTpL8gRXA_mSv-dCBR'
+          // No user session is required for public booking; omit Authorization so Supabase uses the apikey only.
         },
         body:JSON.stringify(payload)
       });
