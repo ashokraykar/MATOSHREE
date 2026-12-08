@@ -132,7 +132,7 @@ $('forgotBtn').addEventListener('click',async()=>{
   if(!email){notice('resetMsg','कृपया आधी Driver Registration मधील Email भरा.','error');$('email').focus();return}
   const btn=$('forgotBtn');btn.disabled=true;btn.textContent='Reset Email पाठवत आहे...';
   try{
-    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://ashokraykar.github.io/MATOSHREE/reset-password.html'});
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://matoshreetoursandtravels.in/reset-password.html'});
     if(error)throw error;
     notice('resetMsg','जर हा Email नोंदणीकृत असेल तर Password Reset लिंक पाठवली आहे. Gmail Inbox आणि Spam तपासा.','success');
   }catch(err){notice('resetMsg','Reset Email पाठवता आला नाही: '+err.message,'error')}
