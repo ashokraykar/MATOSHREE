@@ -490,6 +490,15 @@ window.onTurnstileLoaded = function () {
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"></path></svg>
 <h3>कस्टमाईज टूर पॅकेज</h3><p>तुमच्या आवडीनुसार बनवलेले पॅकेज.</p><a class="svc-link" data-mr="चौकशी करा ↗" data-en="Enquire ↗" href="https://wa.me/917083374944?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%9D%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%86%E0%A4%B5%E0%A4%A1%E0%A5%80%E0%A4%A8%E0%A5%81%E0%A4%B8%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%AE%E0%A4%BE%E0%A4%88%E0%A4%9C%20%E0%A4%9F%E0%A5%82%E0%A4%B0%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">चौकशी करा ↗</a></div>
 </div>
+<div id="service-page-links" style="margin-top:26px;padding:22px;background:#F0E6D8;border:1px solid #E5D4BD;border-radius:6px">
+  <h3 data-mr="सेवेची सविस्तर माहिती" data-en="Explore Our Services" style="margin:0 0 14px;color:#641C2A">सेवेची सविस्तर माहिती</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+    <a data-mr="Dindrud मध्ये Car Rental आणि Cab Service ↗" data-en="Car Rental &amp; Cab Service in Dindrud ↗" href="car-rental-dindrud.html" style="display:block;padding:12px 14px;background:#FFFCF6;border:1px solid #E5D4BD;border-radius:4px;font-weight:700;color:#641C2A;text-decoration:none">Dindrud मध्ये Car Rental आणि Cab Service ↗</a>
+    <a data-mr="Airport Pickup &amp; Drop सेवा ↗" data-en="Airport Pickup &amp; Drop Service ↗" href="airport-pickup-drop.html" style="display:block;padding:12px 14px;background:#FFFCF6;border:1px solid #E5D4BD;border-radius:4px;font-weight:700;color:#641C2A;text-decoration:none">Airport Pickup &amp; Drop सेवा ↗</a>
+    <a data-mr="Dindrud मधून Outstation Taxi ↗" data-en="Outstation Taxi from Dindrud ↗" href="outstation-taxi.html" style="display:block;padding:12px 14px;background:#FFFCF6;border:1px solid #E5D4BD;border-radius:4px;font-weight:700;color:#641C2A;text-decoration:none">Dindrud मधून Outstation Taxi ↗</a>
+    <a data-mr="Religious Tour Packages आणि देवदर्शन यात्रा ↗" data-en="Religious Tour Packages &amp; Pilgrimage Trips ↗" href="religious-tour-packages.html" style="display:block;padding:12px 14px;background:#FFFCF6;border:1px solid #E5D4BD;border-radius:4px;font-weight:700;color:#641C2A;text-decoration:none">Religious Tour Packages आणि देवदर्शन यात्रा ↗</a>
+  </div>
+</div>
 </section>
 <section id="trips">
 <div class="kicker">Destinations</div>
@@ -965,6 +974,7 @@ window.onTurnstileLoaded = function () {
     document.querySelectorAll('#services .svc h3').forEach(function(e,i){e.textContent=english?serviceEn[i]:serviceMr[i]});
     document.querySelectorAll('#services .svc p').forEach(function(e,i){e.textContent=english?servicePsEn[i]:servicePsMr[i]});
     document.querySelectorAll('#services .svc-link[data-mr][data-en]').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
+    document.querySelectorAll('#service-page-links [data-mr][data-en]').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
     document.querySelectorAll('#trips [data-mr][data-en]').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
     document.querySelectorAll('#fleet .veh-info span').forEach(function(e,i){e.textContent=english?carEn[i]:carMr[i]});
     document.querySelectorAll('#fleet .veh-capacity').forEach(function(e){e.textContent=english?e.getAttribute('data-en'):e.getAttribute('data-mr')});
