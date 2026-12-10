@@ -1177,4 +1177,57 @@ window.onTurnstileLoaded = function () {
   });
 })();
 </script>
+
+<!-- MATOSHREE GA4 interaction events: WhatsApp clicks and booking starts -->
+<script>
+(function () {
+  function trackEvent(eventName, parameters) {
+    if (typeof window.gtag !== 'function') return;
+    var payload = { page_path: window.location.pathname };
+    Object.keys(parameters || {}).forEach(function (key) {
+      payload[key] = parameters[key];
+    });
+    window.gtag('event', eventName, payload);
+  }
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    var fleetBookingLink = target.closest('a.veh[data-veh]');
+    if (fleetBookingLink) {
+      trackEvent('booking_start', {
+        booking_type: 'fleet_vehicle',
+        vehicle_name: fleetBookingLink.getAttribute('data-veh') || 'unknown'
+      });
+      return;
+    }
+
+    var marketplaceBookingButton = target.closest('.marketplace-vehicle-action');
+    if (marketplaceBookingButton) {
+      trackEvent('booking_start', {
+        booking_type: 'marketplace_partner'
+      });
+      return;
+    }
+
+    var whatsappLink = target.closest('a[href]');
+    if (whatsappLink && /^https?:\/\/wa\.me\//i.test(whatsappLink.getAttribute('href') || '')) {
+      trackEvent('whatsapp_click', {
+        link_domain: 'wa.me',
+        link_text: (whatsappLink.textContent || '').trim().slice(0, 80)
+      });
+      return;
+    }
+
+    var bookingCta = target.closest('a.nav-book, a[href="#contact"]');
+    if (bookingCta) {
+      trackEvent('booking_cta_click', {
+        cta_location: bookingCta.classList.contains('nav-book') ? 'main_navigation' : 'contact_link'
+      });
+    }
+  });
+})();
+</script>
+
 </body></html>
